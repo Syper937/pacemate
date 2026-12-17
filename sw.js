@@ -1,6 +1,6 @@
 // Pacemate Service Worker: App offline verfügbar machen.
 // VERSION wird beim Build automatisch ersetzt, damit Updates ankommen.
-const VERSION = '55ad088b58';
+const VERSION = '951319589c';
 const CACHE = 'pacemate-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest', './pwa.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
@@ -21,6 +21,11 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put('./index.html', c)); return r; })
       .catch(() => caches.match('./index.html')));
+    return;
+  }
+  // Skripte: erst Netz, damit Updates sofort greifen
+  if (url.origin === location.origin && url.pathname.endsWith('.js')) {
+    e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); return r; }).catch(() => caches.match(req, { ignoreSearch: true })));
     return;
   }
   // Eigene Dateien und Google Fonts: Cache zuerst, im Hintergrund auffrischen

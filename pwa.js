@@ -1,7 +1,10 @@
 /* Pacemate Web-App-Ergänzungen: Service Worker + Daten sichern/übertragen */
 (() => {
   if ('serviceWorker' in navigator) {
-    addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    addEventListener('load', () => navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {}));
+    // Neue Version aktiv: einmal neu laden, damit sie sofort gilt
+    let reloaded = false;
+    if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
   }
   const KEYS = ['mp-races', 'mp-pref', 'mp-notes', 'mp-pal'];
   const stamp = () => new Date().toISOString().slice(0, 10);
