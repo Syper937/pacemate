@@ -284,7 +284,7 @@ label.f input,label.f select,label.f textarea,.add input{border-width:1.5px}
 .brand{display:flex;align-items:center;gap:10px}.brand .logo{width:38px;height:38px;flex:none}
 .logobtn{width:auto!important;height:auto!important;border:0!important;padding:0!important;background:none!important;border-radius:12px!important;position:relative;display:block;cursor:pointer}.logobtn .logo{width:40px;height:40px;display:block}.logobtn .caret{position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);display:grid;place-items:center}.logobtn[aria-expanded=true] .caret{transform:rotate(180deg)}
 body>.top .palpop{right:auto;left:0}
-.ulink{display:inline-block;margin-top:6px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}.ulink[hidden]{display:none}
+div.uf{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mut)}div.uf input{font-size:16px;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:500;color:var(--ink)}div.uf input[hidden],.ubox[hidden]{display:none}.ubox{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 4px 0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-width:0}.ubox .ulink{flex:1;min-width:0;margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:10px 0}.uedit{flex:none;width:38px;height:38px;border:0;border-radius:8px;background:transparent;color:var(--mut);font-size:18px;cursor:pointer}.uedit:hover,.uedit:focus-visible{background:var(--line);color:var(--ink)}.ulink{display:inline-block;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}.ulink[hidden]{display:none}
 /* mobile polish */
 body>.top{padding:max(14px,env(safe-area-inset-top)) max(clamp(16px,3vw,32px),env(safe-area-inset-right)) 14px max(clamp(16px,3vw,32px),env(safe-area-inset-left))}
 .palpop{max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
@@ -539,14 +539,14 @@ function renderList(){
 
 /* ---------- detail ---------- */
 const TABS=[
- {id:'ueberblick',t:'Überblick',f:[['name','Name','text'],['distance','Strecke (geplant)','dist'],['flexDist','Strecke im Lauf frei wählbar','check'],['lapKm','Rundenlänge (km)','number'],['city','Ort','text'],['date','Datum','date'],['startTime','Startzeit','time'],['startPlace','Startort / Treffpunkt','text'],['bib','Startnummer','text'],['block','Startblock / Welle','text'],['url','Website','url'],['regDeadline','Anmeldeschluss','date'],['fee','Startgebühr (€)','number'],['registered','Angemeldet','check'],['paid','Bezahlt','check'],['medal','Finisher-Medaille','check'],['expoPlace','Startunterlagen: Ort','text'],['expoTime','Startunterlagen: Abholzeit','text']]},
+ {id:'ueberblick',t:'Überblick',f:[['name','Name','text'],['distance','Strecke (geplant)','dist'],['flexDist','Strecke im Lauf frei wählbar','check'],['lapKm','Rundenlänge (km)','number'],['city','Ort','text'],['date','Datum','date'],['startTime','Startzeit','time'],['startPlace','Startort / Treffpunkt','text'],['bib','Startnummer','text'],['url','Website','url'],['regDeadline','Anmeldeschluss','date'],['fee','Startgebühr (€)','number'],['registered','Angemeldet','check'],['paid','Bezahlt','check'],['medal','Finisher-Medaille','check'],['expoPlace','Startunterlagen: Ort','text'],['expoTime','Startunterlagen: Abholzeit','text']]},
  {id:'strecke',t:'Strecke',f:[['courseUrl','Link zur Streckenkarte','url']]},
  {id:'ergebnis',t:'Ergebnis',f:[['resultsUrl','Link zur Ergebnisliste','url'],['resultTime','Gelaufene Zeit (h:mm:ss)','text'],['placing','Platzierung','text'],['targetTime','Wunschzeit (geplant)','text'],['laps','Gelaufene Runden','number'],['distRun','Gelaufene km','number']]}
 ];
 const isUrl=v=>/^https?:\/\/[^\s]+$/i.test(String(v||'').trim()),urlShort=v=>String(v).trim().replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,'');
 function field([k,l,t,o],r){
   const v=r[k]??'';
-  if(t==='url')return `<label class="f">${esc(l)}<input type="url" id="f-${k}" data-k="${k}" value="${esc(v)}" inputmode="url" placeholder="https://…"><a class="ulink" id="l-${k}" href="${isUrl(v)?esc(String(v).trim()):'#'}" target="_blank" rel="noopener"${isUrl(v)?'':' hidden'}>${esc(isUrl(v)?urlShort(v):'')} ↗</a></label>`;
+  if(t==='url'){const ok=isUrl(v);return `<div class="f uf">${esc(l)}<div class="ubox" id="u-${k}"${ok?'':' hidden'}><a class="ulink" id="l-${k}" href="${ok?esc(String(v).trim()):'#'}" target="_blank" rel="noopener">${esc(ok?urlShort(v):'')} ↗</a><button type="button" class="uedit" data-uedit="${k}" aria-label="${esc(l)} bearbeiten" title="Bearbeiten">✎</button></div><input type="url" id="f-${k}" data-k="${k}" value="${esc(v)}" inputmode="url" placeholder="https://…" aria-label="${esc(l)}"${ok?' hidden':''}></div>`}
   if(t==='check')return `<label class="c"><input type="checkbox" id="f-${k}" data-k="${k}"${v?' checked':''}> ${esc(l)}</label>`;
   if(t==='dist'){const cur=+v||42.195,o=[5,10,21.1,42.195];if(!o.some(x=>Math.abs(x-cur)<.01))o.push(cur);return `<label class="f">${esc(l)}<select id="f-${k}" data-k="${k}">${o.sort((a,b)=>a-b).map(x=>`<option value="${x}"${Math.abs(x-cur)<.01?' selected':''}>${dl(x)}</option>`).join('')}</select></label>`}
   if(t==='select')return `<label class="f">${esc(l)}<select id="f-${k}" data-k="${k}">${o.map(x=>`<option${String(x)===String(v||(k==='planWeeks'?16:'Fortgeschritten'))?' selected':''}>${x}</option>`).join('')}</select></label>`;
@@ -886,7 +886,7 @@ async function savePref(){
 $('home').addEventListener('change',e=>{pref.home=e.target.value;savePref();renderRecs();renderTiles()});
 
 /* ---------- confirmation mail import ---------- */
-const MF=[['name','Name'],['distance','Strecke (km)'],['date','Datum'],['startTime','Startzeit'],['city','Ort'],['startPlace','Startort'],['bib','Startnummer'],['block','Startblock'],['fee','Startgebühr (€)'],['paid','Bezahlt'],['regDeadline','Anmeldeschluss'],['expoPlace','Startunterlagen: Ort'],['expoTime','Startunterlagen: Abholzeit'],['url','Website'],['targetTime','Wunschzeit'],['medal','Finisher-Medaille'],['flexDist','Strecke frei wählbar'],['lapKm','Rundenlänge (km)'],['courseUrl','Streckenkarte (Link)']];
+const MF=[['name','Name'],['distance','Strecke (km)'],['date','Datum'],['startTime','Startzeit'],['city','Ort'],['startPlace','Startort'],['bib','Startnummer'],['fee','Startgebühr (€)'],['paid','Bezahlt'],['regDeadline','Anmeldeschluss'],['expoPlace','Startunterlagen: Ort'],['expoTime','Startunterlagen: Abholzeit'],['url','Website'],['targetTime','Wunschzeit'],['medal','Finisher-Medaille'],['flexDist','Strecke frei wählbar'],['lapKm','Rundenlänge (km)'],['courseUrl','Streckenkarte (Link)']];
 const MF_WEB_SKIP=['url'];
 let sampleFn=null,mailFound=null;
 let mode='mail';
@@ -1450,10 +1450,13 @@ document.addEventListener('click',e=>{if(!pp.hidden&&!pp.contains(e.target))cl()
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pp.hidden){cl();pb.focus()}});}$('mailBtn').addEventListener('click',()=>openMail('mail'));$('mailClose').addEventListener('click',closeMail);$('mailRead').addEventListener('click',readAny);$('mailApply').addEventListener('click',applyMail);
 $('mailDlg').addEventListener('click',e=>{if(e.target.id==='mailDlg')closeMail()});
 window.claude?.use?.('sample').then(f=>{sampleFn=f||null}).catch(()=>{});
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-uedit]');if(!b)return;const k=b.dataset.uedit,i=$('f-'+k),u=$('u-'+k);if(!i||!u)return;u.hidden=true;i.hidden=false;i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(_){}});
+document.addEventListener('focusout',e=>{const i=e.target;if(i.type!=='url'||!i.dataset.k)return;const u=$('u-'+i.dataset.k);if(u&&isUrl(i.value)){u.hidden=false;i.hidden=true}});
+document.addEventListener('keydown',e=>{const i=e.target;if(e.key==='Enter'&&i.type==='url'&&i.dataset.k&&isUrl(i.value)){e.preventDefault();i.blur()}});
 document.addEventListener('input',e=>{
   const k=e.target.dataset.k,r=races.find(x=>x.id===sel);if(!k||!r)return;
   const el=e.target;r[k]=el.type==='checkbox'?el.checked:el.type==='number'||k==='distance'||k==='planWeeks'?(el.value===''?'':+el.value):el.value;
-  if(el.type==='url'){const a=$('l-'+k),ok=isUrl(el.value);if(a){a.hidden=!ok;if(ok){a.href=el.value.trim();a.textContent=urlShort(el.value)+' ↗'}}}
+  if(el.type==='url'){const a=$('l-'+k),ok=isUrl(el.value);if(a&&ok){a.href=el.value.trim();a.textContent=urlShort(el.value)+' ↗'}}
   if(k==='distance'){r.planWeeks=defWeeks(r.distance)}
   if(k==='laps'&&+r.lapKm&&+r.laps){r.distRun=+(r.lapKm*r.laps).toFixed(2);const f=$('f-distRun');if(f)f.value=r.distRun}
   if(k==='targetTime'){document.querySelectorAll('[data-k=targetTime]').forEach(x=>{if(x!==el)x.value=el.value})}
@@ -1508,6 +1511,6 @@ const timer=setTimeout(()=>fallback('Nur in diesem Browser gespeichert'),10000);
 })();
 }
 </script>
-<script src="pwa.js?v=a57fe6bb39"></script>
+<script src="pwa.js?v=6dc9d125d7"></script>
 </body>
 </html>
