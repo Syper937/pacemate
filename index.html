@@ -255,6 +255,16 @@ label.f input,label.f select,label.f textarea,.add input{border-width:1.5px}
 @media(max-width:520px){.morning{grid-template-columns:repeat(2,minmax(0,1fr))}.wk{grid-template-columns:34px 70px minmax(0,1fr) 70px;font-size:13px}.cmp{grid-template-columns:minmax(0,1fr)}.line button span{display:none}}
 @media(max-width:600px){.main,.dev,.disc{padding-bottom:84px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* mobile polish */
+body>.top{padding:max(14px,env(safe-area-inset-top)) max(clamp(16px,3vw,32px),env(safe-area-inset-right)) 14px max(clamp(16px,3vw,32px),env(safe-area-inset-left))}
+.palpop{max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:600px){
+body>.top{gap:10px 8px;padding-bottom:10px}
+body>.top h1{font-size:24px;margin-inline-end:0}
+body>.top .state{flex:1 1 60px;min-width:0;font-size:12px;text-align:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body>.top>.btn{flex:1 1 calc(50% - 4px);padding:0 10px;font-size:14px;line-height:1.15;white-space:normal}
+.palpop{position:fixed;top:calc(62px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));left:auto;width:min(300px,calc(100vw - 24px));max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#a8784a">
@@ -1339,7 +1349,7 @@ function addRace(extra){
 $('addRace').addEventListener('click',()=>openMail('web'));
 $('addManual').addEventListener('click',()=>{closeMail();addRace()});
 {const pb=$('palBtn'),pp=$('palPop'),on=$('optName'),cl=()=>{pp.hidden=true;pb.setAttribute('aria-expanded','false')};let nt;
-pb.addEventListener('click',e=>{e.stopPropagation();pp.hidden=!pp.hidden;pb.setAttribute('aria-expanded',String(!pp.hidden));if(!pp.hidden){on.value=pref.runnerName||'';on.focus()}});
+pb.addEventListener('click',e=>{e.stopPropagation();pp.hidden=!pp.hidden;pb.setAttribute('aria-expanded',String(!pp.hidden));if(!pp.hidden){on.value=pref.runnerName||'';if(matchMedia('(hover:hover)').matches)on.focus();else pp.focus?.()}});
 pp.addEventListener('click',e=>{const b=e.target.closest('[data-pal]');if(!b)return;setPal(b.dataset.pal,true)});
 on.addEventListener('input',()=>{clearTimeout(nt);nt=setTimeout(()=>{pref.runnerName=on.value.trim();savePref();renderHello();const rn=document.getElementById('resName');if(rn&&!rn.value)rn.value=pref.runnerName},400)});
 document.addEventListener('click',e=>{if(!pp.hidden&&!pp.contains(e.target))cl()});
