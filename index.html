@@ -1404,6 +1404,13 @@ function addRace(extra){
   if(extra){$('detail').scrollIntoView({behavior:'smooth'});toast(`„${r.name}“ zum Plan hinzugefügt`,()=>{removeRace(r);sel=viewList()[0]?.id||null;renderAll()})}
   else{const f=$('f-name');f.focus();f.select()}
 }
+window.pmNav={back(){
+  if(!$('cheer').hidden){$('cheer').hidden=true;return true}
+  for(const id of ['shareDlg','recDlg','calDlg','mailDlg','notesDlg']){const d=$(id);if(d&&!d.hidden){if(id==='mailDlg')closeMail();else if(id==='notesDlg')closeNotes();else d.hidden=true;return true}}
+  const pp=$('palPop');if(pp&&!pp.hidden){pp.hidden=true;$('palBtn').setAttribute('aria-expanded','false');return true}
+  if(opened&&innerWidth<=860){opened=false;renderAll();scrollTo({top:0});return true}
+  if(view!=='anstehend'){setView('anstehend');scrollTo({top:0});return true}
+  return false}};
 $('addRace').addEventListener('click',()=>openMail('web'));
 $('addManual').addEventListener('click',()=>{closeMail();addRace()});
 {const pb=$('palBtn'),pp=$('palPop'),on=$('optName'),cl=()=>{pp.hidden=true;pb.setAttribute('aria-expanded','false')};let nt;

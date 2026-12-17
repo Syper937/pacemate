@@ -58,3 +58,25 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addUI); else addUI();
 })();
+
+/* Android-Zurück-Taste: innerhalb der App navigieren statt die App zu verlassen */
+(() => {
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (!standalone || !history.pushState) return;
+  let armed = false, exitT = null;
+  const guard = () => { try { history.pushState({ pm: 1 }, '', location.href); } catch {} };
+  const hint = msg => {
+    let t = document.getElementById('pwaHint');
+    if (!t) { t = document.createElement('div'); t.id = 'pwaHint';
+      t.style.cssText = 'position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font:500 14px Barlow,sans-serif;z-index:30;box-shadow:0 6px 18px rgba(0,0,0,.2)';
+      document.body.appendChild(t); }
+    t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 2000);
+  };
+  addEventListener('load', () => { try { history.replaceState({ pm: 0 }, '', location.href); } catch {} guard(); });
+  addEventListener('popstate', () => {
+    if (window.pmNav && window.pmNav.back()) { armed = false; guard(); return; }
+    if (armed) { history.back(); return; }           // zweites Zurück: App verlassen
+    armed = true; hint('Zum Beenden nochmal zurück'); guard();
+    clearTimeout(exitT); exitT = setTimeout(() => { armed = false; }, 2000);
+  });
+})();
