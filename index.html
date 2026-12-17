@@ -230,6 +230,24 @@ label.f input,label.f select,label.f textarea,.add input{border-width:1.5px}
 .cal .today{outline:1.5px solid var(--ink)}
 .cal button{background:var(--soft);font-weight:600;position:relative}.cal button::after{content:"";position:absolute;bottom:6px;width:6px;height:6px;border-radius:50%;background:var(--hot)}
 .cal .past{color:var(--mut)}
+.calseg{display:flex;gap:4px;padding:4px;background:var(--soft);border-radius:999px;width:max-content;margin:0 auto 12px}
+.calseg button{min-height:36px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 15px Barlow,sans-serif}
+.calseg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#calDlg .box.yrbox{width:min(880px,100%)}
+.yr{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px 18px}
+.mm h5{margin:0 0 4px;font:700 14px Barlow,sans-serif;display:flex;justify-content:space-between;align-items:baseline;color:var(--mut)}
+.mm.has h5{color:var(--ink)}.mm h5 small{font-weight:600;color:var(--hot)}
+.mmg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.mmg i{font:500 10px Barlow,sans-serif;font-style:normal;color:var(--mut)}
+#calList .mmg span,#calList .mmg button{aspect-ratio:1;display:grid;place-items:center;font-size:12px;border-radius:50%;border:0;padding:0;background:transparent;color:var(--ink)}
+.mmg .past{color:var(--mut);opacity:.7}.mmg .today{outline:1.5px solid var(--ink)}
+#calList .mmg button{min-height:0;border:0;padding:0;background:var(--hot);color:light-dark(#fff,#1d1a17);font-weight:700;cursor:pointer;opacity:1}
+#calList .mmg button.done{background:var(--soft);color:var(--ink);outline:1.5px solid var(--hot)}
+.yrl{margin-top:16px;display:grid;gap:6px}.yrl h5{margin:10px 0 2px;font:700 13px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+#calList .yrl button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;text-align:start;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 12px;min-height:48px}
+#calList .yrl button b{font:700 20px/1 'Barlow Condensed',sans-serif;text-align:center}.yrl button b small{display:block;font:500 11px Barlow,sans-serif;color:var(--mut)}
+.yrl button.done{opacity:.75}.yrl button span small{color:var(--mut)}
+@media(max-width:600px){.yr{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#calList .mmg span,#calList .mmg button{font-size:11px}#calDlg .box{padding:16px 12px}#calDlg .dtop{flex-wrap:nowrap;gap:6px}#calDlg .dtop .btn{padding:0 14px;flex:none}#calH{font-size:21px;white-space:nowrap}}
 #calList{margin-top:12px;display:grid;gap:6px}#calList button{text-align:start;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:44px}#calList small{color:var(--mut)}
 .fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:6}
 #myNotes{width:100%;font-size:16px;line-height:1.5;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
@@ -320,7 +338,8 @@ body>.top>.btn{flex:1 1 calc(50% - 4px);padding:0 10px;font-size:14px;line-heigh
 </div></div>
 <button class="fab" id="calBtn" style="right:calc(max(18px,env(safe-area-inset-right)) + 62px)" aria-label="Kalender mit meinen Läufen öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15" r="1.8" fill="currentColor"/></svg></button>
 <div class="dlg" id="calDlg" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="calH">
-  <div class="dtop" style="margin:0 0 10px;align-items:center"><button class="btn ghost" id="calPrev" aria-label="Vorheriger Monat">‹</button><h3 id="calH" style="margin:0 auto;text-align:center"></h3><button class="btn ghost" id="calNext" aria-label="Nächster Monat">›</button><button class="btn ghost" id="calClose">Schließen</button></div>
+  <div class="dtop" style="margin:0 0 10px;align-items:center"><button class="btn ghost" id="calPrev" aria-label="Zurück">‹</button><h3 id="calH" style="margin:0 auto;text-align:center"></h3><button class="btn ghost" id="calNext" aria-label="Weiter">›</button><button class="btn ghost" id="calClose" aria-label="Schließen" title="Schließen">✕</button></div>
+  <div class="calseg" role="group" aria-label="Ansicht"><button type="button" data-calmode="jahr">Jahr</button><button type="button" data-calmode="monat">Monat</button></div>
   <div class="cal" id="calGrid"></div><div id="calList"></div>
 </div></div>
 <button class="fab" id="notesBtn" aria-label="Meine Notizen öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 3h10l4 4v14H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
@@ -1039,11 +1058,36 @@ document.addEventListener('keydown',e=>{if(e.target.id==='devChart'&&(e.key==='E
 const devRO=window.ResizeObserver?new ResizeObserver(()=>{if(view==='entwicklung')drawDev()}):null;
 
 /* ---------- calendar ---------- */
-let calM=null;
+let calM=null,calMode='jahr';try{calMode=localStorage.getItem('mp-calmode')==='monat'?'monat':'jahr'}catch{}
+const MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 function openCal(){const n=nextRace(),d=pd(n?.date)||today();calM=new Date(d.getFullYear(),d.getMonth(),1);drawCal();$('calDlg').hidden=false;$('calClose').focus()}
 function drawCal(){
+  const yr=calMode==='jahr';document.querySelectorAll('[data-calmode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.calmode===calMode)));
+  $('calDlg').querySelector('.box').classList.toggle('yrbox',yr);$('calGrid').hidden=yr;
+  $('calPrev').setAttribute('aria-label',yr?'Vorheriges Jahr':'Vorheriger Monat');$('calNext').setAttribute('aria-label',yr?'Nächstes Jahr':'Nächster Monat');
+  if(yr)drawYear();else drawMonth();
+}
+function drawYear(){
+  const y=calM.getFullYear(),t=today(),inY=sorted().filter(r=>{const d=pd(r.date);return d&&d.getFullYear()===y});
+  $('calH').textContent=`${y} · ${inY.length} ${inY.length===1?'Lauf':'Läufe'}`;
+  let h='<div class="yr">';
+  for(let m=0;m<12;m++){
+    const first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),inM=inY.filter(r=>pd(r.date).getMonth()===m);
+    h+=`<div class="mm${inM.length?' has':''}"><h5>${MN[m]}${inM.length?`<small>${inM.length}</small>`:''}</h5><div class="mmg">${['M','D','M','D','F','S','S'].map(x=>`<i>${x}</i>`).join('')}${'<span></span>'.repeat(first)}`;
+    for(let d=1;d<=n;d++){const dt=new Date(y,m,d),rs=inM.filter(r=>pd(r.date).getDate()===d),cls=(+dt===+t?'today ':'')+(dt<t?'past':'');
+      h+=rs.length?`<button class="${dt<t?'done':''}${+dt===+t?' today':''}" data-calid="${esc(rs[0].id)}" title="${esc(rs.map(r=>r.name).join(', '))}" aria-label="${d}. ${MN[m]}: ${esc(rs.map(r=>r.name).join(', '))}">${d}</button>`:`<span class="${cls}">${d}</span>`}
+    h+='</div></div>';
+  }
+  h+='</div>';
+  if(inY.length){h+='<div class="yrl">';let lm=-1;
+    for(const r of inY){const d=pd(r.date);if(d.getMonth()!==lm){lm=d.getMonth();h+=`<h5>${MN[lm]}</h5>`}
+      h+=`<button data-calid="${esc(r.id)}" class="${d<t?'done':''}"><b>${d.getDate()}<small>${['So','Mo','Di','Mi','Do','Fr','Sa'][d.getDay()]}</small></b><span><strong>${esc(r.name||'Ohne Namen')}</strong><br><small>${esc(dlr(r))}${r.city?' · '+esc(r.city):''}${d<t?' · gelaufen':''}</small></span></button>`}
+    h+='</div>'}
+  else h+='<p class="note">Für dieses Jahr ist noch nichts geplant.</p>';
+  $('calList').innerHTML=h;
+}
+function drawMonth(){
   const y=calM.getFullYear(),m=calM.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),t=today();
-  const MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
   $('calH').textContent=MN[m]+' '+y;
   const inM=sorted().filter(r=>{const d=pd(r.date);return d&&d.getFullYear()===y&&d.getMonth()===m});
   let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(first);
@@ -1053,8 +1097,9 @@ function drawCal(){
   $('calList').innerHTML=inM.length?inM.map(r=>`<button data-calid="${esc(r.id)}"><strong>${esc(r.name)}</strong><br><small>${esc(fmt(pd(r.date)))} · ${esc(dlr(r))}${r.city?' · '+esc(r.city):''}</small></button>`).join(''):'<p class="note">Keine Läufe in diesem Monat.</p>';
 }
 $('calBtn').addEventListener('click',openCal);$('calClose').addEventListener('click',()=>{$('calDlg').hidden=true});
-$('calPrev').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);drawCal()});
-$('calNext').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);drawCal()});
+$('calPrev').addEventListener('click',()=>{calM=calMode==='jahr'?new Date(calM.getFullYear()-1,calM.getMonth(),1):new Date(calM.getFullYear(),calM.getMonth()-1,1);drawCal()});
+$('calNext').addEventListener('click',()=>{calM=calMode==='jahr'?new Date(calM.getFullYear()+1,calM.getMonth(),1):new Date(calM.getFullYear(),calM.getMonth()+1,1);drawCal()});
+document.querySelectorAll('[data-calmode]').forEach(b=>b.addEventListener('click',()=>{calMode=b.dataset.calmode;try{localStorage.setItem('mp-calmode',calMode)}catch{}drawCal()}));
 $('calDlg').addEventListener('click',e=>{if(e.target.id==='calDlg'){$('calDlg').hidden=true;return}const b=e.target.closest('[data-calid]');if(b){$('calDlg').hidden=true;select(b.dataset.calid,true)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('calDlg').hidden)$('calDlg').hidden=true});
 /* ---------- mail files ---------- */
