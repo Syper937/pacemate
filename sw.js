@@ -1,6 +1,6 @@
 // Pacemate Service Worker: App offline verfügbar machen.
 // VERSION wird beim Build automatisch ersetzt, damit Updates ankommen.
-const VERSION = '2513a8c7ea';
+const VERSION = 'ed9cb5fc88';
 const CACHE = 'pacemate-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest', './pwa.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
