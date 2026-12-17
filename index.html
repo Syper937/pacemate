@@ -88,7 +88,7 @@ button{cursor:pointer}
 .list{display:grid;gap:10px}
 .card{display:block;width:100%;text-align:start;background:var(--soft);border:2px solid transparent;border-radius:14px;padding:14px 16px}
 .card[aria-current=true]{border-color:var(--ink);background:var(--bg)}
-.card{position:relative}.medal{position:absolute;top:12px;right:12px;width:20px;height:20px;color:var(--hot)}.card h4{padding-inline-end:24px;margin:0;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.card{position:relative}.medal{display:inline-block;width:.8em;height:.8em;margin-inline-start:.3em;vertical-align:-.06em;color:var(--hot);flex:none}.card h4{margin:0;font:700 22px/1.1 "Barlow Condensed",sans-serif}
 .card p{margin:2px 0 8px;color:var(--mut);font-size:15px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor}
 .tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}.tag.bad{color:var(--bad)}.tag.mut{color:var(--mut)}
@@ -481,7 +481,7 @@ function renderHero(){
   if(!r){h.innerHTML=`<div class="wrap"><div><div class="nx"><div><p class="kick">Nächster Lauf</p><h2>Noch nichts geplant</h2><p class="meta">Leg einen Lauf an oder schau in die Vorschläge.</p></div></div></div></div>`;return}
   const d=pd(r.date),n=days(d);
   h.innerHTML=`<div class="wrap"><div class="nx">
-    <div><p class="kick">Nächster Lauf · ${esc(dlr(r))}</p><h2>${esc(r.name||'Ohne Namen')}</h2>
+    <div><p class="kick">Nächster Lauf · ${esc(dlr(r))}</p><h2>${esc(r.name||'Ohne Namen')}${r.medal?MEDAL:''}</h2>
     <p class="meta">${esc(fmt(d))}${r.startTime?' · '+esc(r.startTime)+' Uhr':''}${r.city?' · '+esc(r.city):''}</p></div>
     <div class="facts"><div><b class="accent">${n===0?'Heute':n}</b><small>${n===0?'Renntag':n===1?'Tag':'Tage'}</small></div>
       <div><b>${r.bib?esc(r.bib):'–'}</b><small>Startnummer</small></div>
@@ -531,15 +531,15 @@ function setView(v,keepSel){
 }
 function renderList(){
   const L=viewList();
-  $('list').innerHTML=L.length?L.map(r=>{const[s,c]=status(r);return `<button class="card" data-id="${esc(r.id)}" aria-current="${r.id===sel}">${r.medal?MEDAL:''}
-    <h4>${esc(r.name||'Ohne Namen')}</h4><p>${esc(dlr(r))} · ${esc(fmt(pd(r.date)))}${r.city?' · '+esc(r.city):''}</p><span class="tag ${c}">${esc(s)}</span></button>`}).join('')
+  $('list').innerHTML=L.length?L.map(r=>{const[s,c]=status(r);return `<button class="card" data-id="${esc(r.id)}" aria-current="${r.id===sel}">
+    <h4>${esc(r.name||'Ohne Namen')}${r.medal?MEDAL:''}</h4><p>${esc(dlr(r))} · ${esc(fmt(pd(r.date)))}${r.city?' · '+esc(r.city):''}</p><span class="tag ${c}">${esc(s)}</span></button>`}).join('')
     :`<div class="empty">${view==='bisherig'?'Noch keine bisherigen Läufe.':'Keine anstehenden Läufe. Leg oben einen an oder schau in die Vorschläge.'}</div>`;
   $('sampleNote').hidden=!races.some(r=>r.sample);
 }
 
 /* ---------- detail ---------- */
 const TABS=[
- {id:'ueberblick',t:'Überblick',f:[['name','Name','text'],['distance','Strecke (geplant)','dist'],['flexDist','Strecke im Lauf frei wählbar','check'],['lapKm','Rundenlänge (km)','number'],['city','Ort','text'],['date','Datum','date'],['startTime','Startzeit','time'],['startPlace','Startort / Treffpunkt','text'],['bib','Startnummer','text'],['url','Website','url'],['regDeadline','Anmeldeschluss','date'],['fee','Startgebühr (€)','number'],['registered','Angemeldet','check'],['paid','Bezahlt','check'],['medal','Finisher-Medaille','check'],['expoPlace','Startunterlagen: Ort','text'],['expoTime','Startunterlagen: Abholzeit','text']]},
+ {id:'ueberblick',t:'Überblick',f:[['name','Name','text'],['distance','Strecke (geplant)','dist'],['flexDist','Strecke im Lauf frei wählbar','check'],['lapKm','Rundenlänge (km)','number'],['city','Ort','text'],['date','Datum','date'],['startTime','Startzeit','time'],['startPlace','Startort / Treffpunkt','text'],['bib','Startnummer','text'],['url','Website','url'],['regDeadline','Anmeldeschluss','date'],['fee','Startgebühr (€)','number'],['registered','Angemeldet','check'],['paid','Bezahlt','check'],['expoPlace','Startunterlagen: Ort','text'],['expoTime','Startunterlagen: Abholzeit','text']]},
  {id:'strecke',t:'Strecke',f:[['courseUrl','Link zur Streckenkarte','url']]},
  {id:'ergebnis',t:'Ergebnis',f:[['resultsUrl','Link zur Ergebnisliste','url'],['resultTime','Gelaufene Zeit (h:mm:ss)','text'],['placing','Platzierung','text'],['targetTime','Wunschzeit (geplant)','text'],['laps','Gelaufene Runden','number'],['distRun','Gelaufene km','number']]}
 ];
@@ -557,7 +557,7 @@ function renderDetail(){
   const r=races.find(x=>x.id===sel),el=$('detail');
   if(!r){el.innerHTML=`<div class="empty">Wähle einen Lauf aus.</div>`;return}
   const T=TABS.find(x=>x.id===tab);
-  el.innerHTML=`<div class="dhead" style="padding-bottom:0"><button class="back" id="back">← Alle ${view==='bisherig'?'bisherigen':'anstehenden'} Läufe</button></div><div class="dhead"><h3 id="dTitle">${esc(r.name||'Ohne Namen')}</h3><button class="btn ghost" id="shareRace">Teilen</button><button class="btn ghost" id="mailHere">Bestätigungsmail einfügen</button><button class="btn danger" id="del">Löschen</button></div>
+  el.innerHTML=`<div class="dhead" style="padding-bottom:0"><button class="back" id="back">← Alle ${view==='bisherig'?'bisherigen':'anstehenden'} Läufe</button></div><div class="dhead"><h3><span id="dTitle">${esc(r.name||'Ohne Namen')}</span>${r.medal?MEDAL:''}</h3><button class="btn ghost" id="shareRace">Teilen</button><button class="btn ghost" id="mailHere">Bestätigungsmail einfügen</button><button class="btn danger" id="del">Löschen</button></div>
   <div class="tabs" role="tablist">${TABS.map(x=>`<button role="tab" data-tab="${x.id}" aria-selected="${x.id===tab}">${x.t}</button>`).join('')}</div>
   <div class="pane"><div class="form">${T.f.filter(f=>r.flexDist||!['laps','distRun'].includes(f[0])).map(f=>field(f,r)).join('')}</div><div id="calc"></div></div>`;
   renderCalc();
@@ -875,7 +875,7 @@ function renderRecs(){
   else if(h&&pref.radius>0)L=L.filter(x=>x.km<=pref.radius);
   const n=L.length,show=showAll?L:L.slice(0,18);recCount=n;
   $('recs').innerHTML=!h?`<div class="empty" style="grid-column:1/-1">Wähle deinen Wohnort, dann zeige ich dir Läufe in deiner Nähe.</div>`
-   :n?show.map(({e,km,ds})=>`<div class="rec" data-recopen="${EVENTS.indexOf(e)}" tabindex="0" role="button" aria-label="${esc(e[1])}, Details"><span class="d">${esc(fmt(pd(e[0])))}</span><h4>${esc(e[1])}</h4><p>${esc(e[2])}${e[3]!=='DE'?' · '+e[3]:''} · <b class="km">${km} km</b> entfernt</p><p>${e[7]?'Termin bestätigt':'Termin laut Laufkalender'}</p>
+   :n?show.map(({e,km,ds})=>`<div class="rec" data-recopen="${EVENTS.indexOf(e)}" tabindex="0" role="button" aria-label="${esc(e[1])}, Details"><span class="d">${esc(fmt(pd(e[0])))}</span><h4>${esc(e[1])}${EVINFO[evKey(e)]?.medal?MEDAL:''}</h4><p>${esc(e[2])}${e[3]!=='DE'?' · '+e[3]:''} · <b class="km">${km} km</b> entfernt</p><p>${e[7]?'Termin bestätigt':'Termin laut Laufkalender'}</p>
      <div class="dists">${ds.map(d=>inPlan(e,d)?`<span class="tag ok">${dl(d)} im Plan</span>`:`<button class="chip" data-rec="${EVENTS.indexOf(e)}" data-d="${d}" aria-label="${esc(dl(d))} zum Plan hinzufügen">+ ${dl(d)}</button>`).join('')}</div></div>`).join('')
      +(n>18?`<button class="btn ghost" id="more" style="grid-column:1/-1">${showAll?'Weniger anzeigen':`Alle ${n} Läufe anzeigen`}</button>`:'')
    :`<div class="empty" style="grid-column:1/-1">Keine passenden Läufe in diesem Umkreis. Vergrößere den Radius oder wähle eine andere Strecke.</div>`;
@@ -1511,6 +1511,6 @@ const timer=setTimeout(()=>fallback('Nur in diesem Browser gespeichert'),10000);
 })();
 }
 </script>
-<script src="pwa.js?v=6dc9d125d7"></script>
+<script src="pwa.js?v=790e2ccfc2"></script>
 </body>
 </html>
