@@ -211,6 +211,9 @@ label.f input,label.f select,label.f textarea,.add input{border-width:1.5px}
 .wave{transform-origin:150px 80px;animation:wave .5s ease-in-out infinite alternate}
 .conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
 .hwig{transform-origin:150px 228px;animation:hwig .35s ease-in-out infinite alternate}.htail{transform-origin:190px 160px;animation:wave .2s ease-in-out infinite alternate}
+.kflag{transform-origin:186px 210px;animation:kflag .6s ease-in-out infinite alternate}@keyframes kflag{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.kbub circle{animation:kbub 1.4s ease-in infinite}.kbub circle:nth-child(2){animation-delay:.45s}.kbub circle:nth-child(3){animation-delay:.9s}@keyframes kbub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-70px);opacity:0}}
+.kfoam{transform-origin:115px 80px;animation:kfoam .55s ease-in-out infinite alternate}@keyframes kfoam{from{transform:scale(1)}to{transform:scale(1.05,1.1)}}
 .hop{transform-origin:120px 236px;animation:hop .55s ease-in-out infinite alternate}.flapL{transform-origin:74px 144px;animation:flapL .3s ease-in-out infinite alternate}.flapR{transform-origin:166px 144px;animation:flapR .3s ease-in-out infinite alternate}
 .bob{animation:bob 1.2s ease-in-out infinite alternate}.peek{transform-origin:120px 228px;animation:peek .9s ease-in-out infinite alternate}.nod{transform-origin:120px 100px;animation:nod .6s ease-in-out infinite alternate}.hop2{transform-origin:120px 236px;animation:hop .7s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-8px) rotate(2deg)}}
@@ -224,7 +227,7 @@ label.f input,label.f select,label.f textarea,.add input{border-width:1.5px}
 @keyframes wave{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
-@media(prefers-reduced-motion:reduce){.jtail,.bob,.peek,.nod,.hop2,.hwig,.htail,.hop,.flapL,.flapR,.swing,.wave,.cbox,.conf i{animation:none!important}.conf{display:none}}
+@media(prefers-reduced-motion:reduce){.kflag,.kbub circle,.kfoam,.jtail,.bob,.peek,.nod,.hop2,.hwig,.htail,.hop,.flapL,.flapR,.swing,.wave,.cbox,.conf i{animation:none!important}.conf{display:none}}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .cal b{font-size:12px;color:var(--mut);font-weight:500;padding:4px 0}
 .cal span,.cal button{min-height:42px;border-radius:10px;font-size:15px;display:grid;place-items:center;border:0;background:transparent;color:var(--ink);padding:0}
@@ -1212,7 +1215,23 @@ $('notesDlg').addEventListener('click',e=>{if(e.target.id==='notesDlg')closeNote
 $('myNotes').addEventListener('input',e=>{myNotes=e.target.value;$('notesState').textContent='Speichert …';clearTimeout(notesT);notesT=setTimeout(saveNotes,600)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('notesDlg').hidden)closeNotes()});
 /* ---------- finish + sloth ---------- */
-const CRITTERS=[{svg:`<path d="M4 40 Q120 24 236 42" stroke="#8a6a4a" stroke-width="12" fill="none" stroke-linecap="round"/>
+const CRITTERS=[{svg:`<defs><pattern id="kChk" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fffaf3"/><rect width="8" height="8" fill="#3a2620"/><rect x="8" y="8" width="8" height="8" fill="#3a2620"/></pattern></defs>
+<ellipse cx="115" cy="238" rx="56" ry="7" fill="#000" opacity=".07"/>
+<g class="hop" style="transform-origin:115px 236px">
+ <ellipse cx="92" cy="228" rx="16" ry="7" fill="#e9a92a"/><ellipse cx="132" cy="228" rx="16" ry="7" fill="#e9a92a"/>
+ <g class="kflag"><rect x="183" y="40" width="6" height="170" rx="3" fill="#8a6a4a"/><circle cx="186" cy="37" r="6" fill="#f6c34a" stroke="#8a6a4a" stroke-width="2"/>
+ <path d="M189 44 C206 34 220 54 240 44 L240 92 C220 102 206 82 189 92 Z" fill="url(#kChk)" stroke="#8a6a4a" stroke-width="2.5" stroke-linejoin="round"/></g>
+ <path d="M158 150 Q174 146 184 130" stroke="#e9a92a" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="185" cy="128" r="7" fill="#f6c34a"/>
+ <path d="M70 140 Q56 150 54 168" stroke="#e9a92a" stroke-width="9" fill="none" stroke-linecap="round"/>
+ <path d="M62 82 L67 206 Q68 222 84 222 L146 222 Q162 222 163 206 L168 82 Z" fill="#f6c34a" stroke="#fffaf3" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M62 82 L67 206 Q68 222 84 222 L146 222 Q162 222 163 206 L168 82 Z" fill="none" stroke="#e3a93a" stroke-width="2"/>
+ <path d="M80 100 L83 196" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+ <g class="kbub"><circle cx="140" cy="190" r="4" fill="#fffaf3" opacity=".8"/><circle cx="126" cy="205" r="3" fill="#fffaf3" opacity=".8"/><circle cx="148" cy="170" r="3.5" fill="#fffaf3" opacity=".8"/></g>
+ <circle cx="96" cy="136" r="7" fill="#3a2620"/><circle cx="134" cy="136" r="7" fill="#3a2620"/><circle cx="98" cy="133" r="2.4" fill="#fff"/><circle cx="136" cy="133" r="2.4" fill="#fff"/>
+ <path d="M104 152 q11 12 22 0" stroke="#3a2620" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <ellipse cx="82" cy="152" rx="9" ry="5.5" fill="#ff8a7a" opacity=".6"/><ellipse cx="148" cy="152" rx="9" ry="5.5" fill="#ff8a7a" opacity=".6"/>
+ <g class="kfoam"><circle cx="70" cy="80" r="17" fill="#fffaf3"/><circle cx="94" cy="70" r="20" fill="#fffaf3"/><circle cx="120" cy="74" r="19" fill="#fffaf3"/><circle cx="146" cy="68" r="20" fill="#fffaf3"/><circle cx="164" cy="80" r="15" fill="#fffaf3"/><circle cx="108" cy="58" r="10" fill="#fffaf3"/></g>
+</g>`,t:['Das kleine Kölsch feiert mit dir.']},{svg:`<path d="M4 40 Q120 24 236 42" stroke="#8a6a4a" stroke-width="12" fill="none" stroke-linecap="round"/>
 <path d="M190 36q14-18 30-12q-10 14-30 12z" fill="#9dbb86"/>
 <g class="swing">
  <path d="M92 44 C78 70 84 96 100 112" stroke="#a88b6c" stroke-width="22" fill="none" stroke-linecap="round"/>
@@ -1482,6 +1501,6 @@ const timer=setTimeout(()=>fallback('Nur in diesem Browser gespeichert'),10000);
 })();
 }
 </script>
-<script src="pwa.js?v=e3f43c150d"></script>
+<script src="pwa.js?v=bb5cfc4843"></script>
 </body>
 </html>
