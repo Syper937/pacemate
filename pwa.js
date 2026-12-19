@@ -36,6 +36,17 @@
         if (o.app !== 'pacemate' || !o.data) throw new Error('keine Pacemate-Sicherung');
         const n = JSON.parse(o.data['mp-races'] || '[]').length;
         if (!confirm(`Sicherung vom ${String(o.exported).slice(0, 10)} mit ${n} Läufen laden? Die Daten auf diesem Gerät werden dabei ersetzt.`)) return;
+        const cu = window.pmCloud && window.pmCloud.user;
+        if (cu) {
+          // Angemeldet: Sicherung ins Konto laden
+          const rows = JSON.parse(o.data['mp-races'] || '[]').filter(r => r && r.id).map(({ id, ...data }) => ({ user_id: cu.id, path: 'races/' + id, data }));
+          try { const p = JSON.parse(o.data['mp-pref'] || 'null'); if (p) rows.push({ user_id: cu.id, path: 'settings/home', data: p }); } catch {}
+          if (o.data['mp-notes']) rows.push({ user_id: cu.id, path: 'settings/notes', data: { text: o.data['mp-notes'] } });
+          if (o.data['mp-pal']) localStorage.setItem('mp-pal', o.data['mp-pal']);
+          window.pmCloud.sb.from('docs').upsert(rows, { onConflict: 'user_id,path' })
+            .then(({ error }) => { if (error) alert('Laden ins Konto hat nicht geklappt: ' + error.message); else location.reload(); });
+          return;
+        }
         KEYS.forEach(k => { if (o.data[k] != null) localStorage.setItem(k, o.data[k]); });
         location.reload();
       } catch (e) { alert('Die Datei konnte nicht gelesen werden: ' + e.message); }
@@ -48,7 +59,7 @@
     const box = document.createElement('div');
     box.id = 'pwaBackup';
     box.innerHTML = `<h3>Daten sichern</h3>
-      <p class="optnote">Deine Läufe liegen nur auf diesem Gerät. Mit einer Sicherung kannst du sie auf ein anderes Gerät übertragen.</p>
+      <p class="optnote">${window.pmCloud && window.pmCloud.user ? 'Eine Sicherungsdatei ist zusätzlich zum Konto möglich. Beim Laden werden Läufe mit gleicher Kennung im Konto ersetzt.' : 'Ohne Konto liegen deine Läufe nur auf diesem Gerät. Mit einer Sicherung kannst du sie auf ein anderes Gerät übertragen.'}</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
         <button type="button" id="pwaExport" class="btn ghost">Sicherung speichern</button>
         <button type="button" id="pwaImport" class="btn ghost">Sicherung laden</button>

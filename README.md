@@ -19,9 +19,13 @@ Danach startet Pacemate wie eine eigene App im Vollbild und funktioniert auch of
 
 Pacemate erkennt Lauf, Datum, Startnummer und Strecke und zeigt alles vor dem Speichern zur Kontrolle an.
 
-## Daten
+## Daten und Konto
 
-Alle Läufe, Notizen und Einstellungen werden **nur lokal im Browser des Geräts** gespeichert (localStorage). Es gibt keinen Server und kein Konto. Über ⚙ Optionen → „Daten sichern“ lässt sich eine Sicherungsdatei speichern und auf einem anderen Gerät wieder laden.
+Ohne Anmeldung werden alle Läufe, Notizen und Einstellungen **nur lokal im Browser des Geräts** gespeichert (localStorage).
+
+Mit einem **Konto** (⚙ Optionen → Konto, E-Mail und Passwort) liegen die Daten in einer Supabase-Datenbank (Region Frankfurt) und sind auf allen Geräten gleich. Jede Person sieht nur ihre eigenen Läufe; das regelt die Datenbank selbst über Row Level Security. Beim ersten Anmelden bietet Pacemate an, die Läufe vom Gerät ins Konto zu übernehmen. Offline zeigt die App den zuletzt geladenen Stand.
+
+Über ⚙ Optionen → „Daten sichern“ lässt sich zusätzlich eine Sicherungsdatei speichern und wieder laden.
 
 ## Aufbau
 
@@ -31,6 +35,8 @@ Alle Läufe, Notizen und Einstellungen werden **nur lokal im Browser des Geräts
 | `manifest.webmanifest` | App-Name, Farben, Icons für die Installation |
 | `sw.js` | Service Worker für Offline-Betrieb und Updates |
 | `pwa.js` | Service-Worker-Registrierung und Datensicherung |
+| `cloud.js` | Konto und Speicherung in Supabase |
+| `supabase.js` | Supabase-Bibliothek (supabase-js, MIT-Lizenz) |
 | `icons/` | App-Icons |
 
 Die Quelle wird außerhalb dieses Repositories gepflegt; dieses Repository enthält den veröffentlichten Stand und wird bei jeder Änderung neu gebaut.
