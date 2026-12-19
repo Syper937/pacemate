@@ -11,6 +11,14 @@ Pacemate plant Läufe vom 5-km-Lauf bis zum Marathon: Termine, Strecke mit Karte
 
 Danach startet Pacemate wie eine eigene App im Vollbild und funktioniert auch offline.
 
+## Anmeldemails übernehmen
+
+- **Am Computer:** Text der Bestätigungsmail kopieren (Strg+A, Strg+C) und in Pacemate einfach Strg+V drücken.
+- **Android (installierte App):** In der Mail-App Text markieren → „Teilen“ → „Pacemate“.
+- **iPhone:** Text kopieren, dann in Pacemate „Bestätigungsmail einfügen“ → „Aus Zwischenablage einfügen“.
+
+Pacemate erkennt Lauf, Datum, Startnummer und Strecke und zeigt alles vor dem Speichern zur Kontrolle an.
+
 ## Daten
 
 Alle Läufe, Notizen und Einstellungen werden **nur lokal im Browser des Geräts** gespeichert (localStorage). Es gibt keinen Server und kein Konto. Über ⚙ Optionen → „Daten sichern“ lässt sich eine Sicherungsdatei speichern und auf einem anderen Gerät wieder laden.
