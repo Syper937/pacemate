@@ -83,3 +83,22 @@
     clearTimeout(exitT); exitT = setTimeout(() => { armed = false; }, 2000);
   });
 })();
+
+/* Teilen-Menü: an Pacemate geteilte Mail direkt im Dialog „Bestätigungsmail einfügen“ auslesen */
+(() => {
+  if (!/[?&]geteilt=1/.test(location.search)) return;
+  const clean = () => { try { history.replaceState(history.state, '', location.pathname); } catch {} };
+  const run = async () => {
+    clean();
+    if (!('caches' in window) || !window.pmMail) return;
+    try {
+      const c = await caches.open('pacemate-share');
+      const [j, f] = await Promise.all([c.match('./__shared.json'), c.match('./__shared-file')]);
+      await Promise.all([c.delete('./__shared.json'), c.delete('./__shared-file')]);
+      const o = j ? await j.json() : {};
+      if (f) await pmMail.file(new File([await f.blob()], decodeURIComponent(f.headers.get('X-Name') || 'mail.eml')));
+      else pmMail.text(o.text);
+    } catch {}
+  };
+  if (document.readyState === 'complete') run(); else addEventListener('load', run);
+})();
