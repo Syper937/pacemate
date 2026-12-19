@@ -1,8 +1,8 @@
 // Pacemate Service Worker: App offline verfügbar machen.
 // VERSION wird beim Build automatisch ersetzt, damit Updates ankommen.
-const VERSION = 'b2b5808b0d';
+const VERSION = '055293e7ae';
 const CACHE = 'pacemate-' + VERSION;
-const CORE = ['./', './index.html', './manifest.webmanifest', './pwa.js',
+const CORE = ['./', './index.html', './manifest.webmanifest', './pwa.js', './cloud.js', './supabase.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
 self.addEventListener('install', e => {
@@ -13,8 +13,22 @@ self.addEventListener('activate', e => {
     .then(keys => Promise.all(keys.filter(k => k.startsWith('pacemate-') && k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
+// Teilen-Menü (Android): geteilte Mail entgegennehmen, zwischenspeichern, App öffnen
 self.addEventListener('fetch', e => {
   const req = e.request;
+  if (req.method === 'POST' && new URL(req.url).pathname.endsWith('/share-target')) {
+    e.respondWith((async () => {
+      try {
+        const fd = await req.formData(), c = await caches.open('pacemate-share');
+        const text = ['title', 'text', 'url'].map(k => fd.get(k)).filter(v => typeof v === 'string' && v.trim()).join('\n\n');
+        await c.put('./__shared.json', new Response(JSON.stringify({ text, at: Date.now() }), { headers: { 'Content-Type': 'application/json' } }));
+        const f = fd.getAll('mail').find(x => x && typeof x === 'object' && x.size);
+        if (f) await c.put('./__shared-file', new Response(f, { headers: { 'X-Name': encodeURIComponent(f.name || 'mail.eml') } }));
+      } catch {}
+      return Response.redirect(new URL('./?geteilt=1', self.registration.scope).href, 303);
+    })());
+    return;
+  }
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   // App-Seite: erst Netz (frische Version), sonst Cache (offline)
