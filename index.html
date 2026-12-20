@@ -532,7 +532,7 @@ function renderTiles(){
   $('v-plan').hidden=$('mainv').hidden=view==='vorschlaege'||view==='entwicklung';$('entdecken').hidden=view!=='vorschlaege';$('dev').hidden=view!=='entwicklung';if(view==='entwicklung')renderDev();$('season').hidden=view!=='anstehend';
 }
 function setView(v,keepSel){
-  view=v;opened=false;try{history.replaceState(null,'','#'+v)}catch{}
+  view=v;opened=false;try{history.replaceState(history.state,'','#'+v)}catch{}
   if(v!=='vorschlaege'&&v!=='entwicklung'&&!keepSel){const L=viewList();if(!L.some(r=>r.id===sel))sel=L[0]?.id||null;tab=v==='bisherig'?'ergebnis':'ueberblick'}
   renderAll();
 }
@@ -1515,7 +1515,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('shareDlg').hidd
 $('shareCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('shareText').value);$('shareNote').textContent='Kopiert. Jetzt einfach in die App deiner Wahl einfügen.'}catch{$('shareText').select();$('shareNote').textContent='Kopieren ging nicht automatisch. Der Text ist markiert, kopiere ihn mit Strg+C oder lange drücken.'}});
 $('shareAll').addEventListener('click',()=>openShare(allText()));
 /* ---------- events ---------- */
-function select(id,scroll){sel=id;opened=true;$('mainv').classList.add('open');scrollTo({top:$('tiles').offsetTop-8,behavior:'smooth'});const r=races.find(x=>x.id===id);if(r&&(isPast(r)?'bisherig':'anstehend')!==view){view=isPast(r)?'bisherig':'anstehend';try{history.replaceState(null,'','#'+view)}catch{}renderTiles()}renderList();renderSeason();renderDetail();if(scroll&&innerWidth<=860)$('detail').scrollIntoView({behavior:'smooth'})}
+function select(id,scroll){sel=id;opened=true;$('mainv').classList.add('open');scrollTo({top:$('tiles').offsetTop-8,behavior:'smooth'});const r=races.find(x=>x.id===id);if(r&&(isPast(r)?'bisherig':'anstehend')!==view){view=isPast(r)?'bisherig':'anstehend';try{history.replaceState(history.state,'','#'+view)}catch{}renderTiles()}renderList();renderSeason();renderDetail();if(scroll&&innerWidth<=860)$('detail').scrollIntoView({behavior:'smooth'})}
 document.addEventListener('click',e=>{
   const vw=e.target.closest('[data-view]');if(vw){setView(vw.dataset.view);return}
   const b=e.target.closest('[data-id]');if(b){select(b.dataset.id,true);return}
@@ -1533,7 +1533,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='mailHere'){openMail('mail');return}
   if(e.target.id==='gpxDel'&&r){const old=r.route;delete r.route;save(r);renderCalc();toast('Strecke entfernt',()=>{r.route=old;save(r);renderCalc()});return}
   if(e.target.id==='shareRace'&&r){openShare(raceText(r));return}
-  if(e.target.id==='unfinish'&&r){r.finished=false;save(r);view='anstehend';tab='ueberblick';try{history.replaceState(null,'','#anstehend')}catch{}renderAll();return}
+  if(e.target.id==='unfinish'&&r){r.finished=false;save(r);view='anstehend';tab='ueberblick';try{history.replaceState(history.state,'','#anstehend')}catch{}renderAll();return}
   if(e.target.id==='resFetch'){fetchResult();return}
   if(e.target.id==='resOk'&&r){if(!secs(r.resultTime)){$('resOkMsg').textContent='Trag zuerst deine gelaufene Zeit ein, z. B. 3:58:20.';$('f-resultTime')?.focus();return}$('resOkMsg').textContent='';r.finished=true;save(r);cheer(r);return}
   if(e.target.id==='resApply'&&r&&resFound){if(resFound.resultTime)r.resultTime=String(resFound.resultTime);if(resFound.placing)r.placing=String(resFound.placing);if(r.flexDist&&+resFound.distRun)r.distRun=+resFound.distRun;resFound=null;save(r);renderAll();return}
@@ -1546,7 +1546,7 @@ document.addEventListener('click',e=>{
 function addRace(extra){
   const id='r'+Date.now().toString(36);
   const r={id,name:'Neuer Lauf',distance:10,date:'',startTime:'10:00',breakfastMin:90,travelMin:30,bufferMin:20,planWeeks:8,planLevel:'Fortgeschritten',checklist:PACK.map(t=>({t,done:false})),...extra};
-  races.push(r);sel=id;opened=true;tab='ueberblick';view=isPast(r)?'bisherig':'anstehend';try{history.replaceState(null,'','#'+view)}catch{}save(r);renderAll();
+  races.push(r);sel=id;opened=true;tab='ueberblick';view=isPast(r)?'bisherig':'anstehend';try{history.replaceState(history.state,'','#'+view)}catch{}save(r);renderAll();
   if(extra){$('detail').scrollIntoView({behavior:'smooth'});toast(`„${r.name}“ zum Plan hinzugefügt`,()=>{removeRace(r);sel=viewList()[0]?.id||null;renderAll()})}
   else{const f=$('f-name');f.focus();f.select()}
 }
@@ -1631,6 +1631,6 @@ const timer=setTimeout(()=>fallback('Nur in diesem Browser gespeichert'),10000);
 })();
 }
 </script>
-<script src="pwa.js?v=ffa509b4da"></script>
+<script src="pwa.js?v=ae31440361"></script>
 </body>
 </html>
