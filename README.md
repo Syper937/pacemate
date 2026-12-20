@@ -25,6 +25,10 @@ Pacemate ist für einen kleinen Kreis gedacht. Vor der App steht eine **Login-Se
 
 Die Daten liegen in einer Supabase-Datenbank (Region Frankfurt) und sind auf allen Geräten gleich. Jede Person sieht nur ihre eigenen Läufe; das regelt die Datenbank selbst über Row Level Security. Wer Pacemate vorher ohne Konto genutzt hat, kann die Läufe vom Gerät beim ersten Anmelden ins Konto übernehmen. Offline zeigt die App den zuletzt geladenen Stand.
 
+## Freunde
+
+Unter ⚙ Optionen → **Freunde** lässt sich ein Freund über seine E-Mail-Adresse suchen und anfragen. Sobald die Anfrage angenommen ist, seht ihr gegenseitig, bei welchen anstehenden Läufen ihr angemeldet seid (Name, Datum, Strecke, Ort, Website), sonst nichts. Ist ein Freund beim gleichen Lauf angemeldet wie du, zeigt Pacemate beim Öffnen einen Hinweis, und der Lauf bekommt in der Liste „Auch dabei: …“. Freundschaften lassen sich dort auch wieder entfernen.
+
 Über ⚙ Optionen → „Daten sichern“ lässt sich zusätzlich eine Sicherungsdatei speichern und wieder laden.
 
 ## Aufbau
@@ -36,6 +40,8 @@ Die Daten liegen in einer Supabase-Datenbank (Region Frankfurt) und sind auf all
 | `sw.js` | Service Worker für Offline-Betrieb und Updates |
 | `pwa.js` | Service-Worker-Registrierung und Datensicherung |
 | `cloud.js` | Konto und Speicherung in Supabase |
+| `friends.js` | Freunde: verbinden, gemeinsame Läufe, Hinweis |
+| `supabase/migrations/` | Datenbank-Änderungen (Tabellen, Rechte) |
 | `supabase.js` | Supabase-Bibliothek (supabase-js, MIT-Lizenz) |
 | `icons/` | App-Icons |
 
