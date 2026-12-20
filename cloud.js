@@ -150,8 +150,8 @@
 #pmGate p{margin:0;color:var(--mut,#7a6e64);font-size:15px;line-height:1.45}
 #pmGate label{display:grid;gap:6px;font-weight:600;font-size:14px}
 #pmGate input{width:100%;max-width:none;box-sizing:border-box;min-height:48px;padding:10px 12px;border:1.5px solid var(--line,#e2d6c4);border-radius:12px;background:var(--card,#fff);color:inherit;font:inherit;font-size:16px}
-#pmGate button{min-height:48px;border-radius:999px;border:0;background:var(--hot,#a8784a);color:light-dark(#fff,#1d1a17);font:600 16px Barlow,sans-serif;cursor:pointer}
-#pmGate button[disabled]{opacity:.6}
+#pmGate button[type=submit]{min-height:48px;border-radius:999px;border:0;background:var(--hot,#a8784a);color:light-dark(#fff,#1d1a17);font:600 16px Barlow,sans-serif;cursor:pointer}
+#pmGate button[type=submit][disabled]{opacity:.6}
 #pmGate .msg{min-height:1.4em;color:var(--bad,#b3412f)}
 #pmGate .small{font-size:13px}`;
   document.head.appendChild(css);
@@ -172,7 +172,8 @@
         <p class="msg" role="status" id="pmGMsg"></p>
         <p class="small">Noch keinen Zugang? Frag die Person, die dich eingeladen hat. Passwort vergessen? Auch sie kann es zurücksetzen.</p>
       </form>`;
-      const f = g.querySelector('form'), msg = g.querySelector('#pmGMsg'), btn = f.querySelector('button');
+      eyes(g);
+      const f = g.querySelector('form'), msg = g.querySelector('#pmGMsg'), btn = f.querySelector('button[type=submit]');
       f.addEventListener('submit', async e => {
         e.preventDefault(); btn.disabled = true; msg.textContent = '';
         const { error } = await sb.auth.signInWithPassword({ email: g.querySelector('#pmGEmail').value.trim(), password: g.querySelector('#pmGPw').value });
@@ -189,7 +190,8 @@
         <button type="submit">Passwort speichern</button>
         <p class="msg" role="status" id="pmGMsg"></p>
       </form>`;
-      const f = g.querySelector('form'), msg = g.querySelector('#pmGMsg'), btn = f.querySelector('button');
+      eyes(g);
+      const f = g.querySelector('form'), msg = g.querySelector('#pmGMsg'), btn = f.querySelector('button[type=submit]');
       f.addEventListener('submit', async e => {
         e.preventDefault();
         const a = g.querySelector('#pmGPw1').value, b = g.querySelector('#pmGPw2').value;
@@ -203,6 +205,23 @@
       setTimeout(() => g.querySelector('#pmGPw1').focus(), 50);
     }
   }
+  // Augen-Knopf neben jedem Passwortfeld: Eingabe sichtbar machen
+  const EYE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  function eyes(root) {
+    root.querySelectorAll('input[type=password]').forEach(inp => {
+      if (inp.parentNode.classList && inp.parentNode.classList.contains('pmPwBox')) return;
+      const box = document.createElement('span'); box.className = 'pmPwBox';
+      box.style.cssText = 'position:relative;display:block';
+      inp.parentNode.insertBefore(box, inp); box.appendChild(inp);
+      inp.style.paddingRight = '48px'; inp.style.width = '100%'; inp.style.maxWidth = 'none'; inp.style.boxSizing = 'border-box';
+      const b = document.createElement('button'); b.type = 'button';
+      b.style.cssText = 'all:unset;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;cursor:pointer;color:var(--mut,#7a6e64);border-radius:999px';
+      const set = show => { inp.type = show ? 'text' : 'password'; b.innerHTML = show ? EYE_OFF : EYE; b.setAttribute('aria-label', show ? 'Passwort verbergen' : 'Passwort anzeigen'); b.title = b.getAttribute('aria-label'); b.setAttribute('aria-pressed', String(show)); };
+      b.addEventListener('click', () => { const pos = inp.selectionStart; set(inp.type === 'password'); inp.focus(); try { inp.setSelectionRange(pos, pos); } catch {} });
+      set(false); box.appendChild(b);
+    });
+  }
   function ungate() { const g = document.getElementById('pmGate'); if (g) g.remove(); document.documentElement.classList.remove('pm-locked'); }
 
   async function changePwForm(box) {
@@ -214,13 +233,14 @@
         <label class="f">Wiederholen<input type="password" autocomplete="new-password" minlength="8" required></label>
         <div><button class="btn" type="submit" style="background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#1d1a17);padding:0 18px">Speichern</button></div>
         <p class="optnote" role="status" style="margin:0"></p></form>`;
+    eyes(wrap);
     const f = wrap.querySelector('form'), [p1, p2] = f.querySelectorAll('input[type=password]'), msg = f.querySelector('p');
     f.addEventListener('submit', async e => {
       e.preventDefault();
       if (p1.value !== p2.value) { msg.textContent = 'Die beiden Passwörter sind nicht gleich.'; return; }
-      f.querySelector('button').disabled = true;
+      f.querySelector('button[type=submit]').disabled = true;
       const { error } = await sb.auth.updateUser({ password: p1.value, data: { pw_set: true } });
-      f.querySelector('button').disabled = false;
+      f.querySelector('button[type=submit]').disabled = false;
       if (error) msg.textContent = nice(error); else { msg.textContent = 'Neues Passwort gespeichert.'; p1.value = p2.value = ''; }
     });
     p1.focus();
