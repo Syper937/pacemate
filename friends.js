@@ -9,6 +9,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? `${+m[3]}.${+m[2]}.${m[1]}` : ''; };
 
+  const openF = new Set(); // aufgeklappte Freunde
   let me = null, friends = [], fraces = [], mine = [], matches = new Map(); // eigene Lauf-ID → [Freund, …]
   const CACHE = () => 'pm-friends-' + me.id;
   const SEEN = () => 'pm-friends-seen-' + me.id;
@@ -112,8 +113,10 @@
     box.querySelector('#pmFrList').innerHTML =
       inc.map(f => `<div class="pmFrRow"><div><b>${esc(nameOf(f))}</b><small>${esc(f.email)} möchte sich verbinden</small></div>
         <span><button type="button" class="pmB pri" data-acc="${f.id}">Annehmen</button><button type="button" class="pmB" data-del="${f.id}" data-who="${esc(nameOf(f))}" data-kind="in">Ablehnen</button></span></div>`).join('') +
-      acc.map(f => { const rs = byF(f.friend_id); return `<div class="pmFrRow"><div><b>${esc(nameOf(f))}</b><small>${esc(f.email)}</small>
-        ${rs.length ? `<ul>${rs.map(r => `<li>${raceLine(r)}</li>`).join('')}</ul>` : '<small>Gerade bei keinem anstehenden Lauf angemeldet.</small>'}</div>
+      acc.map(f => { const rs = byF(f.friend_id), both = rs.filter(r => mine.some(m => same(m, r))).length, op = openF.has(f.friend_id);
+        const sum = rs.length ? `${rs.length} anstehende${rs.length === 1 ? 'r Lauf' : ' Läufe'}${both ? `, ${both} mit dir` : ''}` : 'Gerade bei keinem anstehenden Lauf angemeldet';
+        return `<div class="pmFrRow"><div><b>${esc(nameOf(f))}</b><small>${esc(f.email)}</small>
+        ${rs.length ? `<button type="button" class="pmFrTog" data-tog="${esc(f.friend_id)}" aria-expanded="${op}"><i aria-hidden="true">${op ? '▾' : '▸'}</i> ${esc(sum)}</button><ul${op ? '' : ' hidden'}>${rs.map(r => `<li>${raceLine(r)}</li>`).join('')}</ul>` : `<small>${sum}.</small>`}</div>
         <span><button type="button" class="pmB" data-del="${f.id}" data-who="${esc(nameOf(f))}" data-kind="acc">Entfernen</button></span></div>`; }).join('') +
       out.map(f => `<div class="pmFrRow"><div><b>${esc(f.email)}</b><small>Anfrage gesendet, wartet auf Bestätigung</small></div>
         <span><button type="button" class="pmB" data-del="${f.id}" data-who="${esc(f.email)}" data-kind="out">Zurückziehen</button></span></div>`).join('') ||
@@ -159,6 +162,13 @@
       refresh();
     });
     box.addEventListener('click', async e => {
+      const tg = e.target.closest('[data-tog]');
+      if (tg) { // in place auf- und zuklappen, damit die Optionen offen bleiben
+        const id = tg.dataset.tog, op = !openF.has(id); op ? openF.add(id) : openF.delete(id);
+        tg.setAttribute('aria-expanded', op); tg.querySelector('i').textContent = op ? '▾' : '▸';
+        const ul = tg.nextElementSibling; if (ul) ul.hidden = !op;
+        return;
+      }
       const a = e.target.closest('[data-acc]'), d = e.target.closest('[data-del]');
       if (a) { a.disabled = true; await sb.rpc('friend_accept', { p_id: +a.dataset.acc }); refresh(); }
       if (d) {
@@ -180,6 +190,9 @@
 #pmFrList{display:grid;gap:6px;margin:0 4px 8px}
 .pmFrRow{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px}
 .pmFrRow small{display:block;color:var(--mut);font-size:13px}
+#pmFriends button.pmFrTog{display:block;min-height:0;width:auto;margin:4px 0 0;padding:6px 0;border:0;border-radius:0;background:none;text-align:left;font-family:inherit;font-size:14px;font-weight:600;color:var(--hot);cursor:pointer}
+#pmFriends button.pmFrTog:focus-visible{outline:2px solid var(--hot);outline-offset:2px;border-radius:4px}
+#pmFriends button.pmFrTog i{all:unset;display:inline;font-style:normal}
 .pmFrRow ul{margin:4px 0 0;padding-left:18px;font-size:14px}
 .pmFrRow>span{display:flex;flex-direction:column;gap:6px}
 #pmFriends .pmFrRow button.pmB{min-height:40px;padding:0 12px}
