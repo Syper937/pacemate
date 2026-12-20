@@ -73,12 +73,20 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addUI); else addUI();
 })();
 
-/* Android-Zurück-Taste: innerhalb der App navigieren statt die App zu verlassen */
+/* Android-Zurück-Taste: innerhalb der App navigieren statt die App zu verlassen.
+   Chrome überspringt beim Zurückgehen Verlaufseinträge, die ohne Tippen/Klicken angelegt
+   wurden (History-Manipulation-Intervention). Darum werden die Zurück-Stufen nur bei einer
+   echten Berührung angelegt, nie beim Laden oder im popstate selbst. */
 (() => {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   if (!standalone || !history.pushState) return;
-  let armed = false, exitT = null;
-  const guard = () => { try { history.pushState({ pm: 1 }, '', location.href); } catch {} };
+  const MAX = 2;                                   // so viele Zurück-Schritte bleibt die App drin
+  const lvl = () => (history.state && history.state.pm) || 0;
+  let skip = 0;
+  const arm = () => {                              // nur aus Tipp-/Tasten-Ereignissen aufrufen
+    try { while (lvl() < MAX) history.pushState({ ...(history.state || {}), pm: lvl() + 1 }, '', location.href); } catch {}
+  };
+  for (const ev of ['click', 'keydown', 'touchend']) addEventListener(ev, arm, { capture: true, passive: true });
   const hint = msg => {
     let t = document.getElementById('pwaHint');
     if (!t) { t = document.createElement('div'); t.id = 'pwaHint';
@@ -86,12 +94,13 @@
       document.body.appendChild(t); }
     t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 2000);
   };
-  addEventListener('load', () => { try { history.replaceState({ pm: 0 }, '', location.href); } catch {} guard(); });
   addEventListener('popstate', () => {
-    if (window.pmNav && window.pmNav.back()) { armed = false; guard(); return; }
-    if (armed) { history.back(); return; }           // zweites Zurück: App verlassen
-    armed = true; hint('Zum Beenden nochmal zurück'); guard();
-    clearTimeout(exitT); exitT = setTimeout(() => { armed = false; }, 2000);
+    if (skip) { skip--; return; }
+    if (window.pmNav && window.pmNav.back()) return;
+    // Nichts mehr zu schließen: übrige Stufen abbauen, das nächste Zurück verlässt die App
+    const rest = lvl();
+    if (rest > 0) { skip = 1; history.go(-rest); }
+    hint('Zum Beenden nochmal zurück');
   });
 })();
 
