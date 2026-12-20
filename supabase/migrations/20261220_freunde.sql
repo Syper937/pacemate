@@ -75,7 +75,7 @@ language sql stable security definer set search_path = '' as $$
   where f.status = 'accepted' and auth.uid() in (f.requester, f.addressee)
     and d.path like 'races/%'
     and d.data->>'registered' = 'true'
-    and coalesce((d.data->>'sample')::boolean, false) = false
+    and coalesce(d.data->>'sample', '') <> 'true'
     and d.data->>'date' ~ '^\d{4}-\d{2}-\d{2}'
     and left(d.data->>'date', 10)::date >= current_date - 1
   order by d.data->>'date';
