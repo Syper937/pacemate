@@ -442,7 +442,7 @@ function status(r){
   }
   if(!r.registered){const dl=pd(r.regDeadline);if(dl&&days(dl)<0)return['Anmeldung verpasst','bad'];return[dl?`Anmelden bis ${fmtS(dl)}`:'Noch nicht angemeldet',dl&&days(dl)<=45?'bad':'warn']}
   if(!r.paid)return['Startgebühr offen','warn'];
-  if(!r.bib)return['Startnummer fehlt','warn'];
+  if(!r.bib)return['Angemeldet','ok'];
   return['Startklar','ok'];
 }
 function morning(r){
@@ -1626,6 +1626,6 @@ const timer=setTimeout(()=>fallback('Nur in diesem Browser gespeichert'),10000);
 })();
 }
 </script>
-<script src="pwa.js?v=1c79dcbc3a"></script>
+<script src="pwa.js?v=df8fbc4d68"></script>
 </body>
 </html>
