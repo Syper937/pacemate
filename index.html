@@ -917,7 +917,7 @@ function openMail(m){
   $('urlWrap').hidden=!web;$('addManual').hidden=!web;$('targetWrap').hidden=web;$('textWrap').hidden=web;$('mailDrop').hidden=web;$('mailHow').hidden=web;
   const touch=matchMedia('(pointer:coarse)').matches,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
   $('mailPaste').hidden=web||!navigator.clipboard?.readText;
-  $('mailHow').textContent=!touch?'Tipp: Du kannst auch irgendwo in Pacemate einfach Strg+V drücken, dann öffnet sich dieses Fenster von selbst.':ios?'So geht’s am iPhone: In der Mail lange auf den Text drücken, „Alles auswählen“ und „Kopieren“ tippen, dann hier „Aus Zwischenablage einfügen“.':'So geht’s am Handy: In der Mail-App Text markieren und „Teilen“ wählen, dann „Pacemate“. Oder Text kopieren und hier „Aus Zwischenablage einfügen“ tippen.';
+  $('mailHow').textContent=!touch?'Tipp: Du kannst auch irgendwo in Pacemate einfach Strg+V drücken, dann öffnet sich dieses Fenster von selbst.':ios?'So geht’s am iPhone: In der Mail lange auf den Text drücken, „Alles auswählen“ und „Kopieren“ tippen. Dann in Pacemate oben auf „Bestätigungsmail einfügen“ tippen, der Rest geht von selbst.':'So geht’s am Handy, z. B. in der Web.de-App: Mail öffnen, lange auf den Text drücken, „Alles auswählen“ und „Kopieren“ tippen. Dann Pacemate öffnen: Die kopierte Mail wird erkannt, oder du tippst oben auf „Bestätigungsmail einfügen“.';
   $('mailDropTxt').innerHTML=touch?'<u>Mail-Datei wählen</u> <small class="note" style="margin:0">(.eml oder .msg)</small>':'Oder Mail-Datei hierher ziehen bzw. <u>wählen</u> <small class="note" style="margin:0">(.eml oder .msg)</small>';
   $('mailRead').textContent=web?'Daten abrufen':'Daten auslesen';$('mailApply').textContent=web?'Lauf anlegen':'Übernehmen';
   const r=web?null:races.find(x=>x.id===sel);
@@ -1246,6 +1246,25 @@ document.addEventListener('paste',e=>{
   const t=e.clipboardData?.getData('text/plain')||'';if(t.trim().length<40)return;
   e.preventDefault();openMail('mail');$('mailText').value=t.slice(0,20000);readMail();
 });
+const mailish=t=>{t=String(t||'');if(t.trim().length<40)return false;const o=rough(t);return !!(o.bib||o.date&&(o.name||o.distance))};
+async function mailFromClip(){ // Handy: kopierte Mail mit einem Tipp übernehmen
+  if(matchMedia('(pointer:coarse)').matches&&navigator.clipboard?.readText){try{const t=await navigator.clipboard.readText();if(mailish(t)){clipMark(t);pmMail.text(t);return}}catch{}}
+  openMail('mail');
+}
+const clipKey=t=>t.length+'|'+t.slice(0,200);
+function clipMark(t){try{localStorage.setItem('mp-clip',clipKey(t))}catch{}}
+async function clipCheck(){ // beim Öffnen der App: liegt eine Anmeldemail in der Zwischenablage?
+  if(document.hidden||!navigator.clipboard?.readText||!navigator.permissions)return;
+  if([...document.querySelectorAll('.dlg')].some(d=>!d.hidden))return;
+  try{const p=await navigator.permissions.query({name:'clipboard-read'});if(p.state!=='granted')return;
+    const t=await navigator.clipboard.readText();let seen='';try{seen=localStorage.getItem('mp-clip')||''}catch{}
+    if(clipKey(t)===seen||!mailish(t))return;clipMark(t);
+    const h=$('toastHost');h.innerHTML=`<div class="toast" role="status"><span>Kopierte Anmeldemail gefunden</span><button id="clipTake">Übernehmen</button></div>`;
+    const tm=setTimeout(()=>h.innerHTML='',15000);
+    $('clipTake').onclick=()=>{clearTimeout(tm);h.innerHTML='';pmMail.text(t)};
+  }catch{}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(clipCheck,400)});addEventListener('focus',()=>setTimeout(clipCheck,400));setTimeout(clipCheck,1500);
 window.pmMail={text(t){openMail('mail');$('mailText').value=String(t||'').slice(0,20000);if($('mailText').value.trim())readMail();else $('mailOut').textContent='Beim Teilen ist kein Text angekommen. Kopier den Text der Mail stattdessen hier hinein.'},file(f){openMail('mail');return takeMailFile(f)}};
 const isMailDrag=e=>[...(e.dataTransfer?.items||[])].some(i=>i.kind==='file')||[...(e.dataTransfer?.types||[])].includes('Files');
 document.addEventListener('dragover',e=>{if(!isMailDrag(e)||e.target.closest?.('#calc'))return;e.preventDefault();if($('mailDlg').hidden||mode!=='mail')openMail('mail');$('mailDrop').classList.add('over')});
@@ -1535,7 +1554,7 @@ pb.addEventListener('click',e=>{e.stopPropagation();pp.hidden=!pp.hidden;pb.setA
 pp.addEventListener('click',e=>{const dd=e.target.closest('#palDD');if(dd){const l=$('palList');l.hidden=!l.hidden;dd.setAttribute('aria-expanded',String(!l.hidden));return}const b=e.target.closest('[data-pal]');if(!b)return;setPal(b.dataset.pal,true);$('palList').hidden=true;$('palDD').setAttribute('aria-expanded','false')});
 on.addEventListener('input',()=>{clearTimeout(nt);nt=setTimeout(()=>{pref.runnerName=on.value.trim();savePref();renderHello();const rn=document.getElementById('resName');if(rn&&!rn.value)rn.value=pref.runnerName},400)});
 document.addEventListener('click',e=>{if(!pp.hidden&&!pp.contains(e.target))cl()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pp.hidden){cl();pb.focus()}});}$('mailBtn').addEventListener('click',()=>openMail('mail'));$('mailClose').addEventListener('click',closeMail);$('mailRead').addEventListener('click',readAny);$('mailApply').addEventListener('click',applyMail);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pp.hidden){cl();pb.focus()}});}$('mailBtn').addEventListener('click',mailFromClip);$('mailClose').addEventListener('click',closeMail);$('mailRead').addEventListener('click',readAny);$('mailApply').addEventListener('click',applyMail);
 $('mailDlg').addEventListener('click',e=>{if(e.target.id==='mailDlg')closeMail()});
 window.claude?.use?.('sample').then(f=>{sampleFn=f||null}).catch(()=>{});
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-uedit]');if(!b)return;const k=b.dataset.uedit,i=$('f-'+k),u=$('u-'+k);if(!i||!u)return;u.hidden=true;i.hidden=false;i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(_){}});
@@ -1602,6 +1621,6 @@ const timer=setTimeout(()=>fallback('Nur in diesem Browser gespeichert'),10000);
 })();
 }
 </script>
-<script src="pwa.js?v=1c43a0b5f4"></script>
+<script src="pwa.js?v=1c79dcbc3a"></script>
 </body>
 </html>
