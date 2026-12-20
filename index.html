@@ -1028,6 +1028,7 @@ async function readMail(){
   else if(o._ex?.length)how+='. Ort, Startzeit und Website stammen aus den Laufdaten der App';
   if(tr&&o.name&&nrm(o.name)&&(nrm(tr.name).includes(nrm(o.name))||nrm(o.name).includes(nrm(tr.name))))delete o.name;
   preview(o,how,tr);
+  if(mode==='mail'&&mailFound&&!$('mailApply').hidden)applyMail(); // direkt übernehmen, Rückgängig im Hinweis unten
 }
 const relayLegsOf=o=>Array.isArray(o.relayLegs)?o.relayLegs.map(x=>+String(x).replace(',','.')).filter(x=>x>0&&x<50).slice(0,12):[];
 function preview(o,how,r){
@@ -1044,11 +1045,14 @@ function applyMail(){
   let r=races.find(x=>x.id===$('mailTarget').value);
   const pick={};document.querySelectorAll('[data-mk]').forEach(c=>{if(c.checked){let v=c.dataset.mk==='distance'&&$('mkDist')?$('mkDist').value:mailFound[c.dataset.mk];if(c.dataset.mk==='distance'&&/^r\d+$/.test(String(v))){const lg=relayLegsOf(mailFound),p=+String(v).slice(1);Object.assign(pick,{relay:true,relayPos:p,relayLegs:lg});if(pick.name||mailFound.name)pick.name=(pick.name||mailFound.name)+` (Staffel, Läufer ${p})`;v=lg[p-1]}if(['fee','travelCost','distance','lapKm'].includes(c.dataset.mk))v=+String(v).replace(',','.')||'';pick[c.dataset.mk]=v}});
   if(mode==='web'){if(pick.distance==null&&mailFound.distance)pick.distance=+mailFound.distance;addRace({...pick,url:mailFound.url,planWeeks:defWeeks(+pick.distance||10)});closeMail();$('webUrl').value='';return}
-  const mail={at:new Date().toISOString().slice(0,16),text:$('mailText').value.slice(0,20000)};
+  const mail={at:new Date().toISOString().slice(0,16),text:$('mailText').value.slice(0,20000)},snap=r?JSON.parse(JSON.stringify(r)):null;
   if(r){Object.assign(r,pick,{registered:true,sample:false});(r.mails=r.mails||[]).push(mail);sel=r.id;save(r);view=isPast(r)?'bisherig':'anstehend';tab='ueberblick';renderAll()}
   else{addRace({...pick,registered:true,mails:[mail],planWeeks:defWeeks(+pick.distance||42.195)});r=races.find(x=>x.id===sel)}
-  closeMail();$('mailText').value='';
-  toast(`Daten in „${r?.name||'Lauf'}“ übernommen`,()=>{});
+  clipMark($('mailText').value);closeMail();$('mailText').value='';
+  const L=Object.fromEntries(MF),got=['bib','date','distance','startTime'].filter(k=>pick[k]!=null&&pick[k]!=='').map(k=>L[k].replace(/ \(.*\)$/,'')).join(', '),nr=r;
+  toast(`${snap?'Ergänzt':'Angelegt'}: „${nr?.name||'Lauf'}“${got?' mit '+got:''}`,()=>{
+    if(snap){const i=races.findIndex(x=>x.id===snap.id);if(i>=0){races[i]=snap;sel=snap.id;save(snap);renderAll()}}
+    else if(nr){removeRace(nr);sel=viewList()[0]?.id||null;renderAll()}});
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mailDlg').hidden)closeMail()});
 
@@ -1264,7 +1268,7 @@ async function clipCheck(){ // beim Öffnen der App: liegt eine Anmeldemail in d
   if([...document.querySelectorAll('.dlg')].some(d=>!d.hidden))return;
   try{const p=await navigator.permissions.query({name:'clipboard-read'});if(p.state!=='granted')return;
     const t=await navigator.clipboard.readText();let seen='';try{seen=localStorage.getItem('mp-clip')||''}catch{}
-    if(clipKey(t)===seen||!mailish(t))return;clipMark(t);
+    if(clipKey(t)===seen||!mailish(t)||$('toastHost').innerHTML)return;clipMark(t);
     const h=$('toastHost');h.innerHTML=`<div class="toast" role="status"><span>Kopierte Anmeldemail gefunden</span><button id="clipTake">Übernehmen</button></div>`;
     const tm=setTimeout(()=>h.innerHTML='',15000);
     $('clipTake').onclick=()=>{clearTimeout(tm);h.innerHTML='';pmMail.text(t)};
@@ -1627,6 +1631,6 @@ const timer=setTimeout(()=>fallback('Nur in diesem Browser gespeichert'),10000);
 })();
 }
 </script>
-<script src="pwa.js?v=df8fbc4d68"></script>
+<script src="pwa.js?v=ffa509b4da"></script>
 </body>
 </html>
