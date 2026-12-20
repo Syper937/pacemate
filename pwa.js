@@ -59,7 +59,7 @@
     const box = document.createElement('div');
     box.id = 'pwaBackup';
     box.innerHTML = `<h3>Daten sichern</h3>
-      <p class="optnote">${window.pmCloud && window.pmCloud.user ? 'Eine Sicherungsdatei ist zusätzlich zum Konto möglich. Beim Laden werden Läufe mit gleicher Kennung im Konto ersetzt.' : 'Ohne Konto liegen deine Läufe nur auf diesem Gerät. Mit einer Sicherung kannst du sie auf ein anderes Gerät übertragen.'}</p>
+      <p class="optnote">${window.pmCloud && window.pmCloud.user ? 'Eine Sicherungsdatei ist zusätzlich zum Konto möglich. Beim Laden werden Läufe mit gleicher Kennung im Konto ersetzt.' : 'Mit einer Sicherung kannst du deine Läufe auf ein anderes Gerät übertragen.'}</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
         <button type="button" id="pwaExport" class="btn ghost">Sicherung speichern</button>
         <button type="button" id="pwaImport" class="btn ghost">Sicherung laden</button>

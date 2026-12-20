@@ -19,11 +19,11 @@ Danach startet Pacemate wie eine eigene App im Vollbild und funktioniert auch of
 
 Pacemate erkennt Lauf, Datum, Startnummer und Strecke und zeigt alles vor dem Speichern zur Kontrolle an.
 
-## Daten und Konto
+## Zugang und Daten
 
-Ohne Anmeldung werden alle Läufe, Notizen und Einstellungen **nur lokal im Browser des Geräts** gespeichert (localStorage).
+Pacemate ist für einen kleinen Kreis gedacht. Vor der App steht eine **Login-Seite**; Konten werden vorab angelegt (E-Mail und Startpasswort), eine freie Registrierung gibt es nicht. Beim ersten Anmelden legt jede Person ein eigenes Passwort fest, später lässt es sich unter ⚙ Optionen → Konto → „Passwort ändern“ wechseln.
 
-Mit einem **Konto** (⚙ Optionen → Konto, E-Mail und Passwort) liegen die Daten in einer Supabase-Datenbank (Region Frankfurt) und sind auf allen Geräten gleich. Jede Person sieht nur ihre eigenen Läufe; das regelt die Datenbank selbst über Row Level Security. Beim ersten Anmelden bietet Pacemate an, die Läufe vom Gerät ins Konto zu übernehmen. Offline zeigt die App den zuletzt geladenen Stand.
+Die Daten liegen in einer Supabase-Datenbank (Region Frankfurt) und sind auf allen Geräten gleich. Jede Person sieht nur ihre eigenen Läufe; das regelt die Datenbank selbst über Row Level Security. Wer Pacemate vorher ohne Konto genutzt hat, kann die Läufe vom Gerät beim ersten Anmelden ins Konto übernehmen. Offline zeigt die App den zuletzt geladenen Stand.
 
 Über ⚙ Optionen → „Daten sichern“ lässt sich zusätzlich eine Sicherungsdatei speichern und wieder laden.
 
