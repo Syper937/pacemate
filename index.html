@@ -165,6 +165,12 @@ label.c input{width:22px;height:22px;accent-color:var(--hot)}
 .dists{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.dists .chip{min-height:40px;padding:0 12px;font-size:15px}.dists .tag{align-self:center}
 .empty{padding:40px 20px;text-align:center;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:9}
+#addDlg .box{width:min(480px,100%)}#addDlg .dtop{flex-wrap:nowrap;align-items:center}#addDlg .dtop h3{margin:0 auto 0 0}#addDlg .btn.x{min-width:44px;padding:0;flex:none}
+#addDlg .full{width:100%;margin-top:10px}#addDlg .or{margin:18px 0 0;text-align:center}
+#addHits{display:grid;gap:10px;margin-top:12px}#addHits:empty{display:none}#addHits .rec{cursor:default}#addHits .rec:hover{border-color:transparent}
+#addForm{display:grid;gap:14px}#addForm fieldset{border:0;margin:0;padding:0;min-width:0}#addForm legend{padding:0;margin-bottom:6px;font-size:14px;font-weight:600;color:var(--mut)}#addForm .err{margin:0;color:var(--bad);font-weight:600}#addForm .err:empty{display:none}
+.toast{width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}.toast button{flex:none}
+@media(max-width:600px){.toast{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 62px)}}
 .toast button{min-height:40px;border:0;border-radius:8px;padding:0 14px;background:var(--hot);color:var(--hotink);font-weight:700}
 .state{font-size:13px;color:var(--mut)}
 
@@ -332,7 +338,7 @@ body>.top .palpop{position:fixed;top:calc(62px + env(safe-area-inset-top));left:
 </div>
 <section class="wrap dev" id="dev" hidden><div class="dtop" style="margin:4px 0 14px"><h3 style="margin:0">Meine Entwicklung</h3><button class="btn ghost" id="shareAll">Ergebnisse teilen</button></div><div id="devBody"></div></section>
 <section class="disc" id="entdecken" hidden><div class="wrap">
-  <div class="dtop"><h3>Neue Läufe entdecken</h3>
+  <div class="dtop"><h3>Neue Läufe entdecken</h3><button type="button" class="btn ghost" id="recSearch">Lauf suchen</button>
     <label class="f">Mein Wohnort<select id="home"><option value="">Bitte wählen …</option></select></label>
     <div class="chips" id="radius" aria-label="Umkreis"></div></div>
   <div class="chips" id="cats" aria-label="Strecke" style="margin-bottom:16px"></div>
@@ -343,6 +349,30 @@ body>.top .palpop{position:fixed;top:calc(62px + env(safe-area-inset-top));left:
   <div id="listCol"><div class="list" id="list"></div><p class="note" id="sampleNote" hidden>Beispieldaten zum Ausprobieren: einfach überschreiben oder löschen.</p></div>
   <div class="detail" id="detail"><div class="empty">Wähle einen Lauf aus.</div></div>
 </div>
+<div class="dlg" id="addDlg" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="addH">
+  <div class="dtop" style="margin:0 0 12px"><h3 id="addH">Lauf hinzufügen</h3><button type="button" class="btn ghost x" id="addClose" aria-label="Schließen" title="Schließen">✕</button></div>
+  <div id="addFind">
+    <label class="f">Lauf suchen<input id="addQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Name oder Ort, z. B. Köln"></label>
+    <label class="c" id="addRegWrap" hidden><input type="checkbox" id="addReg"> Ich bin schon angemeldet</label>
+    <p class="note" id="addNote" role="status" style="margin:8px 0 0"></p>
+    <div id="addHits"></div>
+    <p class="note or">Nicht dabei?</p>
+    <button type="button" class="btn full" id="addManual">Selbst eintragen</button>
+    <button type="button" class="btn ghost full" id="addMail">Bestätigungsmail einfügen</button>
+    <button type="button" class="btn ghost full" id="addWeb" hidden>Von einer Website übernehmen</button>
+  </div>
+  <form id="addForm" novalidate hidden>
+    <p class="note" id="addInfo" style="margin:0" hidden></p>
+    <label class="f">Name<input id="adName" type="text" autocomplete="off" aria-describedby="addErr"></label>
+    <label class="f">Datum (falls schon bekannt)<input id="adDate" type="date"></label>
+    <fieldset><legend>Strecke</legend><div class="chips" id="adDist"></div>
+      <label class="f" id="adOtherWrap" style="margin-top:10px" hidden>Kilometer<input id="adOther" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 7,5" aria-describedby="addErr"></label></fieldset>
+    <label class="f">Ort (freiwillig)<input id="adCity" type="text" autocomplete="off"></label>
+    <fieldset id="adRegWrap"><legend>Schon angemeldet?</legend><div class="chips" id="adReg"><button type="button" class="chip" data-adreg="0">Noch nicht</button><button type="button" class="chip" data-adreg="1">Ja</button></div></fieldset>
+    <p class="err" id="addErr" role="alert"></p>
+    <div><button type="submit" class="btn full" style="margin-top:0">Speichern</button><button type="button" class="btn ghost full" id="addBack">← Zur Suche</button></div>
+  </form>
+</div></div>
 <div class="dlg" id="mailDlg" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mailH">
   <div class="dtop" style="margin:0 0 10px"><h3 id="mailH">Bestätigungsmail einfügen</h3><button class="btn ghost" id="mailClose" aria-label="Schließen">Schließen</button></div>
   <p class="note" style="margin:0 0 12px" id="mailIntro"></p>
@@ -352,7 +382,7 @@ body>.top .palpop{position:fixed;top:calc(62px + env(safe-area-inset-top));left:
   <p class="note" id="mailHow" style="margin:6px 0 0"></p>
   <label class="drop" id="mailDrop" style="margin-top:12px;padding:12px"><input type="file" id="mailFile" accept=".eml,.msg,message/rfc822,.txt" hidden><span id="mailDropTxt"></span></label>
   <label class="f" id="targetWrap" style="margin-top:12px">Übernehmen in<select id="mailTarget"></select></label>
-  <div class="add" style="justify-content:flex-end;flex-wrap:wrap"><button class="btn ghost" id="addManual">Ohne Website manuell eintragen</button><button class="btn" id="mailRead">Daten auslesen</button></div>
+  <div class="add" style="justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="mailRead">Daten auslesen</button></div>
   <div id="mailOut" aria-live="polite"></div>
   <div class="add" style="justify-content:flex-end"><button class="btn" id="mailApply" hidden>Übernehmen</button></div>
 </div></div>
@@ -556,7 +586,7 @@ function field([k,l,t,o],r){
   if(t==='url'){const ok=isUrl(v);return `<div class="f uf">${esc(l)}<div class="ubox" id="u-${k}"${ok?'':' hidden'}><a class="ulink" id="l-${k}" href="${ok?esc(String(v).trim()):'#'}" target="_blank" rel="noopener">${esc(ok?urlShort(v):'')} ↗</a><button type="button" class="uedit" data-uedit="${k}" aria-label="${esc(l)} bearbeiten" title="Bearbeiten">✎</button></div><input type="url" id="f-${k}" data-k="${k}" value="${esc(v)}" inputmode="url" placeholder="https://…" aria-label="${esc(l)}"${ok?' hidden':''}></div>`}
   if(t==='relaypos'){const L=Array.isArray(r.relayLegs)?r.relayLegs:[],n=L.length||Math.max(4,+r.relayCount||0),cur=+v||'';return `<label class="f">${esc(l)}<select id="f-${k}" data-k="${k}">${cur?'':'<option value="" selected>Bitte wählen</option>'}${Array.from({length:n},(_,i)=>i+1).map(p=>`<option value="${p}"${p===cur?' selected':''}>Läufer ${p}${L[p-1]?' · '+kmS(L[p-1]):''}</option>`).join('')}</select></label>`}
   if(t==='check')return `<label class="c"><input type="checkbox" id="f-${k}" data-k="${k}"${v?' checked':''}> ${esc(l)}</label>`;
-  if(t==='dist'){const cur=+v||42.195,o=[5,10,21.1,42.195];if(!o.some(x=>Math.abs(x-cur)<.01))o.push(cur);return `<label class="f">${esc(l)}<select id="f-${k}" data-k="${k}">${o.sort((a,b)=>a-b).map(x=>`<option value="${x}"${Math.abs(x-cur)<.01?' selected':''}>${dl(x)}</option>`).join('')}</select></label>`}
+  if(t==='dist'){const cur=+v||42.195,o=[5,10,21.1,42.195];if(!o.some(x=>Math.abs(x-cur)<.01))o.push(cur);return `<label class="f">${esc(l)}<select id="f-${k}" data-k="${k}">${o.sort((a,b)=>a-b).map(x=>`<option value="${x}"${Math.abs(x-cur)<.01?' selected':''}>${dl(x)}</option>`).join('')}<option value="x">Andere Strecke …</option></select></label><label class="f" id="distOther" hidden>Kilometer<input type="text" inputmode="decimal" id="f-distOther" data-k="distance" placeholder="z. B. 7,5"></label>`}
   if(t==='select')return `<label class="f">${esc(l)}<select id="f-${k}" data-k="${k}">${o.map(x=>`<option${String(x)===String(v||(k==='planWeeks'?16:'Fortgeschritten'))?' selected':''}>${x}</option>`).join('')}</select></label>`;
   if(t==='area')return `<label class="f wide">${esc(l)}<textarea id="f-${k}" data-k="${k}">${esc(v)}</textarea></label>`;
   return `<label class="f">${esc(l)}<input type="${t}" id="f-${k}" data-k="${k}" value="${esc(v)}"${t==='number'?' inputmode="numeric" min="0"':''}></label>`;
@@ -919,7 +949,7 @@ let mode='mail';
 function openMail(m){
   mode=m==='web'?'web':'mail';const web=mode==='web';
   $('mailH').textContent=web?'Neuen Lauf anlegen':'Bestätigungsmail einfügen';
-  $('mailIntro').textContent=web?'Füge die Website des Laufs ein. Claude sucht im Netz nach Termin, Ort, Startzeit, Strecken und Gebühr, und du entscheidest, was übernommen wird. Gibt es keine Website, trag den Lauf einfach manuell ein.':'Kopier den Text deiner Anmeldebestätigung hier hinein. Pacemate liest Lauf, Datum, Startnummer, Strecke und Co. sofort aus, und du entscheidest, was übernommen wird. Die Mail wird beim Lauf gespeichert.';
+  $('mailIntro').textContent=web?'Füge die Website des Laufs ein. Claude sucht im Netz nach Termin, Ort, Startzeit, Strecken und Gebühr, und du entscheidest, was übernommen wird.':'Kopier den Text deiner Anmeldebestätigung hier hinein. Pacemate liest Lauf, Datum, Startnummer, Strecke und Co. aus und übernimmt die Angaben direkt. Du kannst das danach rückgängig machen oder ändern. Die Mail wird beim Lauf gespeichert.';
   $('urlWrap').hidden=!web;$('addManual').hidden=!web;$('targetWrap').hidden=web;$('textWrap').hidden=web;$('mailDrop').hidden=web;$('mailHow').hidden=web;
   const touch=matchMedia('(pointer:coarse)').matches,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
   $('mailPaste').hidden=web||!navigator.clipboard?.readText;
@@ -957,6 +987,7 @@ function rough(t){ // Mustererkennung ohne Claude
   const ev=mailEvent(t),ds=mailDates(t);
   if(ev){o.name=ev.race?ev.race.name:ev.ev[1].replace(/\s*\(.*?\)/g,'');if(ev.ev)o.city=ev.ev[2]}
   else if(x=m(/(?:Anmeldung|Registrierung|Teilnahme|Startplatz|Buchung|Willkommen|Startberechtigung)\s+(?:zum|zur|für\s+(?:den|die|das)|für|am|beim|bei\s+(?:dem|der)|bei)\s+([A-ZÄÖÜ0-9][^\n.,!:;()]{3,60})/))o.name=x[1].replace(/\s+(?:am|in|vom|on)\s+\d.*$/i,'').replace(/\s+20\d\d\s*$/,'').trim();
+  else if(x=m(/^[ \t]*(?:Veranstaltung|Laufveranstaltung|Event|Wettkampf)[ \t]*:[ \t]*([^\n]{3,80})$/m))o.name=x[1].trim();
   const evd=ev&&ds.find(d=>d.s===ev.date);
   if(evd)o.date=evd.s;
   // Bekannter Lauf, aber sein Termin steht nicht in der Mail: Datum aus den Laufdaten nehmen, außer die Mail nennt eines in der Nähe (verlegter Termin)
@@ -1038,7 +1069,7 @@ function preview(o,how,r){
   if(mode==='web'&&o.distance==null&&relayLegsOf(o).length)o.distance=relayLegsOf(o).reduce((a,b)=>a+b,0);
   const rows=MF.filter(([k])=>o[k]!=null&&o[k]!=='');
   mailFound=o;
-  if(!rows.length){$('mailOut').textContent=mode==='web'?'Zu dieser Website habe ich keine Angaben gefunden. Trag den Lauf am besten manuell ein.':'In der Mail habe ich keine passenden Angaben gefunden.';$('mailApply').hidden=true;return}
+  if(!rows.length){$('mailOut').textContent=mode==='web'?'Zu dieser Website habe ich keine Angaben gefunden. Trag den Lauf am besten über „+ Lauf anlegen“ selbst ein.':'In der Mail habe ich keine passenden Angaben gefunden.';$('mailApply').hidden=true;return}
   const show=(k,v)=>k==='paid'||k==='medal'||k==='flexDist'||k==='relay'?(v?'ja':'nein'):k==='distance'?dl(v):(k==='date'||k==='regDeadline')&&pd(String(v))?fmt(pd(String(v))):k==='checkin'?fmtDT(String(v)):String(v);
   $('mailOut').innerHTML=`<p class="note">${esc(how)}. Häkchen weg bei allem, was nicht übernommen werden soll.</p><table class="mt">${rows.map(([k,l])=>{const old=r?.[k];const same=old!=null&&String(old)===String(o[k]);const ds=k==='distance'&&Array.isArray(o.distances)?o.distances.map(Number).filter(x=>x>0):[],lg=k==='distance'&&mode==='web'?relayLegsOf(o):[];return `<tr><td><label class="c" style="min-height:36px"><input type="checkbox" data-mk="${k}"${same?'':' checked'}> ${esc(l)}</label></td><td>${ds.length>1||lg.length?`<select id="mkDist" aria-label="Strecke wählen" style="min-height:40px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:4px 8px">${(ds.length?ds:[+o.distance]).map(x=>`<option value="${x}"${Math.abs(x-o.distance)<.05?' selected':''}>${esc(dl(x))}</option>`).join('')}${lg.map((x,p)=>`<option value="r${p+1}">Staffel, Läufer ${p+1} · ${esc(kmS(x))}</option>`).join('')}</select>${lg.length?'<br><small class="note">Bei der Staffel wählst du hier deine Läuferposition.</small>':''}`:`<strong>${esc(show(k,o[k]))}</strong>`}${r&&old!=null&&old!==''&&!same?`<br><small class="note">bisher: ${esc(show(k,old))}</small>`:''}</td></tr>`}).join('')}</table>`;
   $('mailApply').hidden=false;
@@ -1049,6 +1080,7 @@ function applyMail(){
   const pick={};document.querySelectorAll('[data-mk]').forEach(c=>{if(c.checked){let v=c.dataset.mk==='distance'&&$('mkDist')?$('mkDist').value:mailFound[c.dataset.mk];if(c.dataset.mk==='distance'&&/^r\d+$/.test(String(v))){const lg=relayLegsOf(mailFound),p=+String(v).slice(1);Object.assign(pick,{relay:true,relayPos:p,relayLegs:lg});if(pick.name||mailFound.name)pick.name=(pick.name||mailFound.name)+` (Staffel, Läufer ${p})`;v=lg[p-1]}if(['fee','travelCost','distance','lapKm'].includes(c.dataset.mk))v=+String(v).replace(',','.')||'';pick[c.dataset.mk]=v}});
   if(mode==='web'){if(pick.distance==null&&mailFound.distance)pick.distance=+mailFound.distance;addRace({...pick,url:mailFound.url,planWeeks:defWeeks(+pick.distance||10)});closeMail();$('webUrl').value='';return}
   const mail={at:new Date().toISOString().slice(0,16),text:$('mailText').value.slice(0,20000)},snap=r?JSON.parse(JSON.stringify(r)):null;
+  if(!r&&!String(pick.name||'').trim()){closeMail();openAddForm({...pick,registered:true,mails:[mail]},'Den Namen des Laufs habe ich in der Mail nicht gefunden. Bitte ergänze ihn, die übrigen Angaben werden mit gespeichert.');return}
   if(r){Object.assign(r,pick,{registered:true,sample:false});(r.mails=r.mails||[]).push(mail);sel=r.id;save(r);view=isPast(r)?'bisherig':'anstehend';tab='ueberblick';renderAll()}
   else{addRace({...pick,registered:true,mails:[mail],planWeeks:defWeeks(+pick.distance||42.195)});r=races.find(x=>x.id===sel)}
   clipMark($('mailText').value);closeMail();$('mailText').value='';
@@ -1525,9 +1557,9 @@ document.addEventListener('click',e=>{
   const rd=e.target.closest('[data-rad]');if(rd){pref.radius=+rd.dataset.rad;savePref();renderRecs();renderTiles();return}
   const ct=e.target.closest('[data-cat]');if(ct){pref.cat=ct.dataset.cat;showAll=false;savePref();renderRecs();renderTiles();return}
   if(e.target.id==='more'){showAll=!showAll;renderRecs();return}
-  const rly=e.target.closest('[data-relay]');if(rly){relayOpen=+rly.dataset.relay;renderRecs();return}
-  const rc=e.target.closest('[data-rec]');if(rc&&rc.dataset.pos){const i=+rc.dataset.rec,x=recExtra&&recExtra.i===i?recExtra.o:{};$('recDlg').hidden=true;relayOpen=null;const{fee:_f,...x2}=x;addRace(relayRace(EVENTS[i],+rc.dataset.pos,x2));return}
-  if(rc){const ev=EVENTS[+rc.dataset.rec],d=+rc.dataset.d,x=recExtra&&recExtra.i===+rc.dataset.rec?recExtra.o:{};$('recDlg').hidden=true;addRace({...evInfo(ev,d),...x,name:ev[1]+(ev[6].length>1?' ('+dl(d)+')':''),city:ev[2],date:ev[0],distance:d,planWeeks:defWeeks(d),registered:false});return}
+  const rly=e.target.closest('[data-relay]');if(rly){relayOpen=+rly.dataset.relay;renderRecs();if(!$('addDlg').hidden)drawAddHits();return}
+  const rc=e.target.closest('[data-rec]');if(rc&&rc.dataset.pos){const i=+rc.dataset.rec,x=recExtra&&recExtra.i===i?recExtra.o:{};const reg=addRegOn();$('recDlg').hidden=true;closeAdd();relayOpen=null;const{fee:_f,...x2}=x;addRace({...relayRace(EVENTS[i],+rc.dataset.pos,x2),registered:reg});return}
+  if(rc){const ev=EVENTS[+rc.dataset.rec],d=+rc.dataset.d,x=recExtra&&recExtra.i===+rc.dataset.rec?recExtra.o:{};const reg=addRegOn();$('recDlg').hidden=true;closeAdd();addRace({...evInfo(ev,d),...x,name:ev[1]+(ev[6].length>1?' ('+dl(d)+')':''),city:ev[2],date:ev[0],distance:d,planWeeks:defWeeks(d),registered:reg});return}
   const ro=e.target.closest('[data-recopen]');if(ro){openRec(+ro.dataset.recopen);return}
   const y=e.target.closest('[data-y]');if(y){year=+y.dataset.y;renderSeason();return}
   const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;renderDetail();return}
@@ -1548,20 +1580,91 @@ document.addEventListener('click',e=>{
 });
 function addRace(extra){
   const id='r'+Date.now().toString(36);
-  const r={id,name:'Neuer Lauf',distance:10,date:'',startTime:'10:00',breakfastMin:90,travelMin:30,bufferMin:20,planWeeks:8,planLevel:'Fortgeschritten',checklist:PACK.map(t=>({t,done:false})),...extra};
+  const r={id,name:'Neuer Lauf',distance:10,date:'',startTime:'',breakfastMin:90,travelMin:30,bufferMin:20,planWeeks:8,planLevel:'Fortgeschritten',checklist:PACK.map(t=>({t,done:false})),...extra};
   races.push(r);sel=id;opened=true;tab='ueberblick';view=isPast(r)?'bisherig':'anstehend';try{history.replaceState(history.state,'','#'+view)}catch{}save(r);renderAll();
-  if(extra){$('detail').scrollIntoView({behavior:'smooth'});toast(`„${r.name}“ zum Plan hinzugefügt`,()=>{removeRace(r);sel=viewList()[0]?.id||null;renderAll()})}
-  else{const f=$('f-name');f.focus();f.select()}
+  $('detail').scrollIntoView({behavior:'smooth'});toast(`„${r.name}“ zum Plan hinzugefügt`,()=>{removeRace(r);sel=viewList()[0]?.id||null;opened=false;renderAll()});
 }
 window.pmNav={back(){
   if(!$('cheer').hidden){$('cheer').hidden=true;return true}
-  for(const id of ['shareDlg','recDlg','calDlg','mailDlg','notesDlg']){const d=$(id);if(d&&!d.hidden){if(id==='mailDlg')closeMail();else if(id==='notesDlg')closeNotes();else d.hidden=true;return true}}
+  for(const id of ['shareDlg','recDlg','calDlg','mailDlg','addDlg','notesDlg']){const d=$(id);if(d&&!d.hidden){if(id==='mailDlg')closeMail();else if(id==='addDlg')addNavBack();else if(id==='notesDlg')closeNotes();else d.hidden=true;return true}}
   const pp=$('palPop');if(pp&&!pp.hidden){pp.hidden=true;$('palBtn').setAttribute('aria-expanded','false');return true}
   if(opened&&innerWidth<=860){opened=false;renderAll();scrollTo({top:0});return true}
   if(view!=='anstehend'){setView('anstehend');scrollTo({top:0});return true}
   return false}};
-$('addRace').addEventListener('click',()=>openMail('web'));
-$('addManual').addEventListener('click',()=>{closeMail();addRace()});
+
+/* ---------- Lauf hinzufügen: suchen oder selbst eintragen ---------- */
+let addExtra={},addDist=null,addRegV=null;
+const addRegOn=()=>!$('addDlg').hidden&&!$('addFind').hidden&&$('addReg').checked;
+const closeAdd=()=>{$('addDlg').hidden=true};
+const fold=x=>nrm(x).replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u'); // „Koeln“ findet „Köln“
+const kmIn=v=>{const n=+String(v).trim().replace(',','.');return n>0&&n<1000?n:null};
+const looksUrl=q=>/^(https?:\/\/|www\.)\S+$/i.test(q)||/^[^\s@]+\.[a-z]{2,}(\/\S*)?$/i.test(q);
+function openAdd(){
+  $('addQ').value='';$('addReg').checked=false;relayOpen=null;$('addWeb').hidden=!sampleFn;
+  resetAddForm({});addStep('find');$('addDlg').hidden=false;drawAddHits();$('addQ').focus();
+}
+function addStep(s){const f=s==='form';$('addFind').hidden=f;$('addForm').hidden=!f;$('addH').textContent=f?'Selbst eintragen':'Lauf hinzufügen'}
+function addSearch(q){ // Treffer in den hinterlegten Läufen ab heute
+  const up=EVENTS.filter(e=>days(pd(e[0]))>=0);
+  if(looksUrl(q)){const k=knownByUrl(/^https?:/i.test(q)?q:'https://'+q);return k?up.filter(e=>e[1]===k.name&&e[0]===k.date):[]}
+  const w=fold(q).split(' ').filter(Boolean);if(!w.length)return [];
+  return up.filter(e=>{const d=pd(e[0]),t=fold(e[1]+' '+e[2]+' '+MON[d.getMonth()]+' '+d.getFullYear());return w.every(x=>t.includes(x))}).sort((a,b)=>a[0].localeCompare(b[0]));
+}
+function drawAddHits(){
+  const q=$('addQ').value.trim(),L=q.length>1?addSearch(q):[],MAX=12;
+  $('addRegWrap').hidden=!L.length;
+  $('addNote').textContent=q.length<2?'Tippe auf eine Strecke, dann ist der Lauf in deinem Plan.':!L.length?(looksUrl(q)?'Zu dieser Website ist kein Lauf hinterlegt.':`Zu „${q}“ ist kein Lauf hinterlegt.`):L.length>MAX?`${L.length} Treffer, die nächsten ${MAX} siehst du hier. Mit Name und Ort wird es genauer.`:L.length===1?'1 Treffer':`${L.length} Treffer`;
+  $('addHits').innerHTML=L.slice(0,MAX).map(e=>{const i=EVENTS.indexOf(e);return `<div class="rec"><span class="d">${esc(fmt(pd(e[0])))}</span><h4>${esc(e[1])}</h4><p>${esc(e[2])}${e[3]!=='DE'?' · '+e[3]:''}</p><div class="dists">${e[6].map(d=>inPlan(e,d)?`<span class="tag ok">${dl(d)} im Plan</span>`:`<button type="button" class="chip" data-rec="${i}" data-d="${d}" aria-label="${esc(e[1])}, ${esc(dl(d))} zum Plan hinzufügen">+ ${dl(d)}</button>`).join('')}${relayChips(i)}</div></div>`}).join('');
+}
+function drawAddForm(){
+  $('adDist').innerHTML=[5,10,H,M].map(d=>`<button type="button" class="chip" data-addist="${d}" aria-pressed="${addDist===d}">${dl(d)}</button>`).join('')+`<button type="button" class="chip" data-addist="x" aria-pressed="${addDist==='x'}">Andere</button>`;
+  $('adOtherWrap').hidden=addDist!=='x';
+  document.querySelectorAll('[data-adreg]').forEach(b=>b.setAttribute('aria-pressed',String(addRegV===(b.dataset.adreg==='1'))));
+  const d=pd($('adDate').value);$('adRegWrap').hidden=!!d&&days(d)<0; // schon gelaufen: Frage entfällt
+}
+function resetAddForm(o){
+  addExtra=o;$('adName').value=o.name||'';$('adDate').value=o.date||'';$('adCity').value=o.city||'';
+  const d=+o.distance||0,std=[5,10,H,M].find(x=>Math.abs(x-d)<.05);
+  addDist=d?(std||'x'):null;$('adOther').value=d&&!std?String(d).replace('.',','):'';addRegV=!!o.registered;
+  $('addErr').textContent='';$('addInfo').hidden=true;drawAddForm();
+}
+function openAddForm(o,info){ // Formular direkt öffnen, z. B. mit Angaben aus einer Mail
+  resetAddForm(o);addStep('form');$('addInfo').textContent=info||'';$('addInfo').hidden=!info;$('addBack').hidden=true;$('addDlg').hidden=false;$('adName').focus();
+}
+$('addRace').addEventListener('click',openAdd);$('recSearch').addEventListener('click',openAdd);
+$('addClose').addEventListener('click',closeAdd);
+$('addQ').addEventListener('input',()=>{relayOpen=null;drawAddHits()});
+$('addMail').addEventListener('click',()=>{closeAdd();mailFromClip()});
+$('addWeb').addEventListener('click',()=>{const q=$('addQ').value.trim();closeAdd();openMail('web');if(looksUrl(q))$('webUrl').value=q});
+$('addManual').addEventListener('click',()=>{
+  const q=$('addQ').value.trim(),u=looksUrl(q);
+  addExtra=u?{url:/^https?:/i.test(q)?q:'https://'+q}:{};
+  if(!$('adName').value&&q&&!u)$('adName').value=q;
+  $('addBack').hidden=false;addStep('form');drawAddForm();$('adName').focus();
+});
+$('addBack').addEventListener('click',()=>{addStep('find');$('addQ').focus()});
+$('adDate').addEventListener('change',drawAddForm);
+$('addForm').addEventListener('input',()=>{$('addErr').textContent=''});
+$('addForm').addEventListener('click',e=>{
+  const d=e.target.closest('[data-addist]'),g=e.target.closest('[data-adreg]');
+  if(d){addDist=d.dataset.addist==='x'?'x':+d.dataset.addist;$('addErr').textContent='';drawAddForm();(addDist==='x'?$('adOther'):$('adDist').querySelector('[aria-pressed=true]')).focus()}
+  if(g){addRegV=g.dataset.adreg==='1';drawAddForm()}
+});
+$('addForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('adName').value.trim(),km=addDist==='x'?kmIn($('adOther').value):addDist,date=$('adDate').value,bad=(m,el)=>{$('addErr').textContent=m;el.focus()};
+  if(!name)return bad('Bitte gib dem Lauf einen Namen.',$('adName'));
+  if($('adDate').validity.badInput||date&&(date<'1970'||date>'2100'))return bad('Bitte prüf das Datum.',$('adDate'));
+  if(!km)return addDist==='x'?bad('Bitte trag die Kilometer als Zahl ein, z. B. 7,5.',$('adOther')):bad('Bitte wähl eine Strecke.',$('adDist').firstElementChild);
+  const past=!!date&&days(pd(date))<0,mail=!!addExtra.mails;
+  closeAdd();addRace({...addExtra,name,date,distance:km,city:$('adCity').value.trim(),registered:past||addRegV,planWeeks:defWeeks(km)});
+  if(past){tab='ergebnis';renderDetail()} // schon gelaufen: gleich die Zeit eintragen
+  if(mail)$('mailText').value='';
+});
+$('addDlg').addEventListener('click',e=>{if(e.target.id==='addDlg'&&!$('addFind').hidden)closeAdd()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('addDlg').hidden)addNavBack()});
+function addNavBack(){if($('addFind').hidden&&!$('addBack').hidden)addStep('find');else closeAdd()}
+
 {const pb=$('palBtn'),pp=$('palPop'),on=$('optName'),cl=()=>{pp.hidden=true;pb.setAttribute('aria-expanded','false')};let nt;
 pb.addEventListener('click',e=>{e.stopPropagation();pp.hidden=!pp.hidden;pb.setAttribute('aria-expanded',String(!pp.hidden));if(!pp.hidden){on.value=pref.runnerName||'';if(matchMedia('(hover:hover)').matches)on.focus();else pp.focus?.()}});
 pp.addEventListener('click',e=>{const dd=e.target.closest('#palDD');if(dd){const l=$('palList');l.hidden=!l.hidden;dd.setAttribute('aria-expanded',String(!l.hidden));return}const b=e.target.closest('[data-pal]');if(!b)return;setPal(b.dataset.pal,true);$('palList').hidden=true;$('palDD').setAttribute('aria-expanded','false')});
@@ -1575,7 +1678,10 @@ document.addEventListener('focusout',e=>{const i=e.target;if(i.type!=='url'||!i.
 document.addEventListener('keydown',e=>{const i=e.target;if(e.key==='Enter'&&i.type==='url'&&i.dataset.k&&isUrl(i.value)){e.preventDefault();i.blur()}});
 document.addEventListener('input',e=>{
   const k=e.target.dataset.k,r=races.find(x=>x.id===sel);if(!k||!r)return;
-  const el=e.target;r[k]=el.type==='checkbox'?el.checked:el.type==='number'||k==='distance'||k==='planWeeks'?(el.value===''?'':+el.value):el.value;
+  const el=e.target;
+  if(el.id==='f-distance'){$('distOther').hidden=el.value!=='x';if(el.value==='x'){$('f-distOther').focus();return}}
+  if(el.id==='f-distOther'&&!kmIn(el.value))return;
+  r[k]=el.id==='f-distOther'?kmIn(el.value):el.type==='checkbox'?el.checked:el.type==='number'||k==='distance'||k==='planWeeks'?(el.value===''?'':+el.value):el.value;
   if(el.type==='url'){const a=$('l-'+k),ok=isUrl(el.value);if(a&&ok){a.href=el.value.trim();a.textContent=urlShort(el.value)+' ↗'}}
   if(k==='distance'){r.planWeeks=defWeeks(r.distance)}
   if(k==='relayPos'){r.relayPos=+el.value||'';const L=Array.isArray(r.relayLegs)?r.relayLegs:[];if(r.relayPos&&+L[r.relayPos-1]){r.distance=+L[r.relayPos-1];r.planWeeks=defWeeks(r.distance)}
@@ -1584,6 +1690,7 @@ document.addEventListener('input',e=>{
   if(k==='laps'&&+r.lapKm&&+r.laps){r.distRun=+(r.lapKm*r.laps).toFixed(2);const f=$('f-distRun');if(f)f.value=r.distRun}
   if(k==='resultTime'){const m=$('resOkMsg');if(m)m.textContent=''}
   if(r.sample)r.sample=false;
+  if(k==='date'&&(!r.date||r.date>='1970')){view=isPast(r)?'bisherig':'anstehend';try{history.replaceState(history.state,'','#'+view)}catch{}const b=$('back');if(b)b.textContent=`← Alle ${view==='bisherig'?'bisherigen':'anstehenden'} Läufe`}
   save(r);renderAll(true);
   if(k==='name')$('dTitle').textContent=r.name||'Ohne Namen';
   if(!['notes','notesGood','notesBad','travelNotes'].includes(k))renderCalcSafe();
@@ -1634,6 +1741,6 @@ const timer=setTimeout(()=>fallback('Nur in diesem Browser gespeichert'),10000);
 })();
 }
 </script>
-<script src="pwa.js?v=08496f5c20"></script>
+<script src="pwa.js?v=5b3c61d6ea"></script>
 </body>
 </html>
