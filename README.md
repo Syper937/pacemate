@@ -19,7 +19,7 @@ Danach startet Pacemate wie eine eigene App im Vollbild und funktioniert auch of
 
 - **Am Computer:** Text der Bestätigungsmail kopieren (Strg+A, Strg+C) und in Pacemate einfach Strg+V drücken.
 - **Android (installierte App):** In der Mail-App Text markieren → „Teilen“ → „Pacemate“.
-- **iPhone:** Text kopieren, dann in Pacemate „Bestätigungsmail einfügen“ → „Aus Zwischenablage einfügen“.
+- **iPhone:** Text kopieren, dann in Pacemate „+ Lauf“ → „Bestätigungsmail einfügen“ → „Aus Zwischenablage einfügen“.
 
 Pacemate erkennt Lauf, Datum, Startnummer und Strecke und zeigt alles vor dem Speichern zur Kontrolle an.
 
