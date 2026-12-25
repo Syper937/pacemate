@@ -11,6 +11,10 @@ Pacemate plant Läufe vom 5-km-Lauf bis zum Marathon: Termine, Strecke mit Karte
 
 Danach startet Pacemate wie eine eigene App im Vollbild und funktioniert auch offline.
 
+## Lauf eintragen
+
+„+ Lauf anlegen“ öffnet die Suche in den hinterlegten Läufen: Name oder Ort eintippen, Strecke antippen, fertig. Ist der Lauf nicht dabei, reicht „Selbst eintragen“ mit Name, Datum, Strecke und Ort. Gespeichert wird erst mit „Speichern“.
+
 ## Anmeldemails übernehmen
 
 - **Am Computer:** Text der Bestätigungsmail kopieren (Strg+A, Strg+C) und in Pacemate einfach Strg+V drücken.
