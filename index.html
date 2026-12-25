@@ -1502,7 +1502,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('shareDlg').hidd
 $('shareCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('shareText').value);$('shareNote').textContent='Kopiert. Jetzt einfach in die App deiner Wahl einfügen.'}catch{$('shareText').select();$('shareNote').textContent='Kopieren ging nicht automatisch. Der Text ist markiert, kopiere ihn mit Strg+C oder lange drücken.'}});
 $('shareAll').addEventListener('click',()=>openShare(allText()));
 /* ---------- events ---------- */
-function select(id,scroll){sel=id;opened=true;$('mainv').classList.add('open');scrollTo({top:$('tiles').offsetTop-8,behavior:'smooth'});const r=races.find(x=>x.id===id);if(r&&(isPast(r)?'bisherig':'anstehend')!==view){view=isPast(r)?'bisherig':'anstehend';try{history.replaceState(history.state,'','#'+view)}catch{}renderTiles()}renderList();renderSeason();renderDetail();if(scroll&&innerWidth<=860)$('detail').scrollIntoView({behavior:'smooth'})}
+function select(id,scroll){sel=id;opened=true;$('mainv').classList.add('open');scrollTo({top:$('tiles').offsetTop-8,behavior:'smooth'});const r=races.find(x=>x.id===id);if(r&&(isPast(r)?'bisherig':'anstehend')!==view){view=isPast(r)?'bisherig':'anstehend';try{history.replaceState(history.state,'','#'+view)}catch{}renderTiles()}renderList();renderDetail();if(scroll&&innerWidth<=860)$('detail').scrollIntoView({behavior:'smooth'})}
 document.addEventListener('click',e=>{
   const vw=e.target.closest('[data-view]');if(vw){setView(vw.dataset.view);return}
   const b=e.target.closest('[data-id]');if(b){select(b.dataset.id,true);return}
@@ -1693,6 +1693,6 @@ const timer=setTimeout(()=>fallback('Nur in diesem Browser gespeichert'),10000);
 })();
 }
 </script>
-<script src="pwa.js?v=3b157dbd15"></script>
+<script src="pwa.js?v=a7f932ec2b"></script>
 </body>
 </html>
