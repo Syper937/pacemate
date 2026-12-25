@@ -16,11 +16,15 @@
   const nameOf = f => f.display_name || (f.email || '').split('@')[0];
 
   /* ---------- gleicher Lauf? ---------- */
-  // Gleiches Datum und entweder gleiche Website oder ein gemeinsames, aussagekräftiges Wort im Namen.
+  // Gleiches Datum und entweder gleiche Website, gleicher Name (ohne Klammerzusatz), ein gemeinsames, aussagekräftiges
+  // Wort im Namen oder, im selben Ort, ein gemeinsames Kürzel wie „ASV“.
   const STOP = new Set(['marathon', 'halbmarathon', 'lauf', 'laufs', 'run', 'running', 'staffel', 'firmenlauf', 'läufer', 'läuferin',
     'volkslauf', 'stadtlauf', 'city', 'trail', 'race', 'nachtlauf', 'night']);
   const words = s => new Set(String(s || '').toLowerCase().normalize('NFC').split(/[^a-zäöüß0-9]+/)
     .filter(w => w.length >= 5 && !/^\d+$/.test(w) && !STOP.has(w)));
+  const plain = s => String(s || '').toLowerCase().normalize('NFC').replace(/\([^)]*\)/g, ' ').replace(/[^a-zäöüß0-9]+/g, ' ').trim();
+  const FILL = new Set(['der', 'die', 'das', 'des', 'dem', 'den', 'und', 'von', 'vom', 'zum', 'zur', 'bei', 'beim', 'für', 'mit', 'the', 'and']);
+  const shorts = (s, city) => { const c = new Set(plain(city).split(' ')); return new Set(plain(s).split(' ').filter(w => w.length >= 3 && !/^\d+$/.test(w) && !STOP.has(w) && !FILL.has(w) && !c.has(w))); };
   const site = u => { try { const x = new URL(u); return (x.hostname.replace(/^www\./, '') + x.pathname.replace(/\/+$/, '')).toLowerCase(); } catch { return ''; } };
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
   function same(a, b) {
@@ -28,6 +32,12 @@
     if (a.url && b.url && (site(a.url) === site(b.url) || host(a.url) === host(b.url))) return true;
     const wa = words(a.name), wb = words(b.name);
     for (const w of wa) if (wb.has(w)) return true;
+    const pa = plain(a.name);
+    if (pa.includes(' ') && pa === plain(b.name)) return true;
+    if (plain(a.city) && plain(a.city) === plain(b.city)) {
+      const kb = shorts(b.name, b.city);
+      for (const w of shorts(a.name, a.city)) if (kb.has(w)) return true;
+    }
     return false;
   }
 
