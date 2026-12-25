@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pacemate</title>
-<meta name="claude:search" content="Ein persönlicher Planer für mehrere Läufe im Jahr, vom 5-km-Silvesterlauf bis zum Marathon. Pro Lauf werden Datum, Strecke mit Karte und Höhenprofil aus einer GPX-Datei, Startort, Startzeit, Startnummer, Anmeldung, Startunterlagen, Anfahrt über Google Maps sowie Ergebnis und Bewertung festgehalten. Bestätigungsmails lassen sich einfügen und werden automatisch ausgelesen. Läufe und Ergebnisse lassen sich als Text teilen. Nach dem Lauf feuert zufällig ein Faultier, Nilpferd, Pinguin, Otter, Erdmännchen oder Storch an. Unten rechts öffnen zwei Knöpfe einen Monatskalender mit allen Läufen und eigene Notizen. Vier Kacheln trennen anstehende Läufe, bisherige Läufe, weitere Vorschläge und die eigene Entwicklung mit Pace-Verlauf und Bestzeiten. Oben zeigt eine ruhige Karte den nächsten Lauf mit Countdown und Startnummer. Nach Wahl des Wohnorts schlägt er Läufe im Umkreis vor, filterbar nach Strecke,, die sich mit einem Klick in den Plan übernehmen lassen. Ähnlich einem Rennkalender oder Lauf-Tagebuch.">
+<meta name="claude:search" content="Ein persönlicher Planer für mehrere Läufe im Jahr, vom 5-km-Silvesterlauf bis zum Marathon. Pro Lauf werden Datum, Strecke mit Karte und Höhenprofil aus einer GPX-Datei, Startort, Startzeit, Startnummer, Anmeldung, Startunterlagen, Anfahrt über Google Maps sowie Ergebnis und Bewertung festgehalten. Bestätigungsmails lassen sich einfügen und werden automatisch ausgelesen. Läufe und Ergebnisse lassen sich als Text teilen. Nach dem Lauf feuert zufällig ein Faultier, Nilpferd, Pinguin, Otter, Erdmännchen oder Storch an. Oben öffnen zwei Symbole einen Monatskalender mit allen Läufen und eigene Notizen. Vier Kacheln trennen anstehende Läufe, bisherige Läufe, weitere Vorschläge und die eigene Entwicklung mit Pace-Verlauf und Bestzeiten. Oben zeigt eine ruhige Karte den nächsten Lauf mit Countdown und Startnummer. Nach Wahl des Wohnorts schlägt er Läufe im Umkreis vor, filterbar nach Strecke,, die sich mit einem Klick in den Plan übernehmen lassen. Ähnlich einem Rennkalender oder Lauf-Tagebuch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -16,7 +16,6 @@
 :root[data-pal=lavendel]{--bg:light-dark(#f8f6fc,#1a1720);--ink:light-dark(#2d2638,#ece6f5);--soft:light-dark(#ebe4f6,#262031);--soft2:light-dark(#e4dcf3,#2a2236);--line:light-dark(#dcd2ec,#3a3248);--mut:light-dark(#6c6280,#b6abc8);--hot:light-dark(#7a5bb0,#b9a2e6);--hotink:#2d2638}
 :root[data-pal=mint]{--bg:light-dark(#f3fbf8,#141c1a);--ink:light-dark(#1f322d,#e2f3ee);--soft:light-dark(#dcf2ea,#1c2a26);--soft2:light-dark(#d2eee6,#1d2d29);--line:light-dark(#c4e3d8,#2c3f39);--mut:light-dark(#57726a,#a2c2b8);--hot:light-dark(#2b7d68,#7fd1b8);--hotink:#1f322d}
 :root[data-pal]:not([data-pal=beige]) .btn:not(.ghost):not(.danger){background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#1d1a17)}
-:root[data-pal]:not([data-pal=beige]) .fab{background:var(--hot);color:light-dark(#fff,#1d1a17)}
 :root[data-pal]:not([data-pal=beige]) .nx{background:linear-gradient(120deg,var(--soft),var(--soft2));border-color:transparent}
 .palw{position:relative}
 #hint:empty{display:none}#hint{margin-bottom:12px}.hint{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;border:1.5px solid var(--hot);border-radius:14px;padding:10px 16px;background:var(--bg)}.hint p{margin:0;flex:1;min-width:200px}.hint b{color:var(--hot)}
@@ -170,7 +169,7 @@ label.c input{width:22px;height:22px;accent-color:var(--hot)}
 #addHits{display:grid;gap:10px;margin-top:12px}#addHits:empty{display:none}#addHits .rec{cursor:default}#addHits .rec:hover{border-color:transparent}
 #addForm{display:grid;gap:14px}#addForm fieldset{border:0;margin:0;padding:0;min-width:0}#addForm legend{padding:0;margin-bottom:6px;font-size:14px;font-weight:600;color:var(--mut)}#addForm .err{margin:0;color:var(--bad);font-weight:600}#addForm .err:empty{display:none}
 .toast{width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}.toast button{flex:none}
-@media(max-width:600px){.toast{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 62px)}}
+@media(max-width:600px){.toast{bottom:max(18px,env(safe-area-inset-bottom))}}
 .toast button{min-height:40px;border:0;border-radius:8px;padding:0 14px;background:var(--hot);color:var(--hotink);font-weight:700}
 .state{font-size:13px;color:var(--mut)}
 
@@ -262,7 +261,7 @@ label.f input,label.f select,label.f textarea,.add input{border-width:1.5px}
 .yrl button.done{opacity:.75}.yrl button span small{color:var(--mut)}
 @media(max-width:600px){.yr{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#calList .mmg span,#calList .mmg button{font-size:11px}#calDlg .box{padding:16px 12px}#calDlg .dtop{flex-wrap:nowrap;gap:6px}#calDlg .dtop .btn{padding:0 14px;flex:none}#calH{font-size:21px;white-space:nowrap}}
 #calList{margin-top:12px;display:grid;gap:6px}#calList button{text-align:start;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:44px}#calList small{color:var(--mut)}
-.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:6}
+.ico{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--ink);display:grid;place-items:center;flex:none;padding:0}.ico:hover{background:var(--soft)}
 #myNotes{width:100%;font-size:16px;line-height:1.5;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
 #runNotesList p{margin:8px 0 0;white-space:pre-wrap}#runNotesList strong{display:block;font-size:14px}
 .dev{padding-top:12px;padding-bottom:48px;position:relative}.dev h3{font-size:26px;margin:4px 0 14px}
@@ -296,12 +295,13 @@ div.uf{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mut)}div.
 body>.top{padding:max(14px,env(safe-area-inset-top)) max(clamp(16px,3vw,32px),env(safe-area-inset-right)) 14px max(clamp(16px,3vw,32px),env(safe-area-inset-left))}
 .palpop{max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
 @media(max-width:600px){
-body>.top{gap:10px 8px;padding-bottom:10px}
-body>.top h1{font-size:24px;margin-inline-end:0}.logobtn .logo{width:34px;height:34px}
-body>.top .state{flex:1 1 60px;min-width:0;font-size:12px;text-align:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body>.top>.btn{flex:1 1 calc(50% - 4px);padding:0 10px;font-size:14px;line-height:1.15;white-space:normal}
+body>.top{gap:6px 4px;padding-bottom:10px}.lg{display:none}
+body>.top h1{font-size:24px;margin-inline:4px auto}.logobtn .logo{width:34px;height:34px}
+body>.top .state{order:9;flex:1 1 100%;font-size:12px}
+body>.top>.btn{padding:0 16px;font-size:15px}
 body>.top .palpop{position:fixed;top:calc(62px + env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:auto;width:min(300px,calc(100vw - 24px));max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 }
+@media(max-width:359px){body>.top{column-gap:0}body>.top h1{font-size:21px}body>.top>.btn{padding:0 12px}}
 </style>
 <style>html{background:#fbf8f2}@media(prefers-color-scheme:dark){html{background:#1c1915}}</style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -320,10 +320,11 @@ body>.top .palpop{position:fixed;top:calc(62px + env(safe-area-inset-top));left:
 <div class="wrap top">
   <div class="palw"><button class="pal logobtn" id="palBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Optionen" title="Optionen"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="pmLogoBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--logo1)"/><stop offset="1" style="stop-color:var(--logo2)"/></linearGradient><pattern id="pmLogoChk" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#fffaf3"/><rect width="20" height="20" fill="#3a2620"/><rect x="20" y="20" width="20" height="20" fill="#3a2620"/></pattern></defs><rect width="512" height="512" rx="112" fill="url(#pmLogoBg)"/><rect x="272" y="112" width="13" height="300" rx="6.5" fill="#fffaf3"/><circle cx="278" cy="106" r="12" fill="#f6c34a" stroke="#fffaf3" stroke-width="5"/><path d="M286 120 C328 98 368 142 436 120 L436 230 C368 252 328 208 286 230 Z" fill="url(#pmLogoChk)" stroke="#fffaf3" stroke-width="6" stroke-linejoin="round"/><g transform="rotate(0 180 420)"><path d="M110.0 186 L115.6 396 Q117.0 420 138.0 420 L222.0 420 Q243.0 420 244.4 396 L250.0 186 Z" fill="#f6c34a" stroke="#fffaf3" stroke-width="11" stroke-linejoin="round"/><path d="M135.2 210 L138.0 390" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".55"/><circle cx="208.0" cy="307.5" r="6" fill="#fffaf3" opacity=".7"/><circle cx="196.8" cy="350.0" r="4" fill="#fffaf3" opacity=".7"/><circle cx="215.0" cy="382.5" r="5" fill="#fffaf3" opacity=".7"/><circle cx="154.8" cy="282.5" r="8.4" fill="#3a2620"/><circle cx="205.2" cy="282.5" r="8.4" fill="#3a2620"/><path d="M161.8 302.1 q18.2 18.2 36.4 0" fill="none" stroke="#3a2620" stroke-width="6.3" stroke-linecap="round"/><ellipse cx="138.0" cy="300.7" rx="11.200000000000001" ry="7.0" fill="#ff8a7a" opacity=".7"/><ellipse cx="222.0" cy="300.7" rx="11.200000000000001" ry="7.0" fill="#ff8a7a" opacity=".7"/><circle cx="118.0" cy="184" r="28.0" fill="#fffaf3"/><circle cx="159.33333333333334" cy="176" r="28.0" fill="#fffaf3"/><circle cx="200.66666666666669" cy="184" r="28.0" fill="#fffaf3"/><circle cx="242.0" cy="176" r="28.0" fill="#fffaf3"/></g><path d="M420 384 L424 396 L436 400 L424 404 L420 416 L416 404 L404 400 L416 396Z" fill="#fffaf3"/></svg><span class="caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="palpop" id="palPop" role="dialog" aria-label="Optionen" hidden><h3>Optionen</h3><label class="f">Dein Name<input id="optName" autocomplete="name" placeholder="wie in Ergebnislisten"></label><p class="optnote">Damit suche ich deine Zeit in Ergebnislisten.</p><h3>Farbe</h3><button type="button" id="palDD" aria-expanded="false" aria-controls="palList"><i></i><span>Beige</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="margin-inline-start:auto"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div hidden role="radiogroup" aria-label="Farbvariante" id="palList"><button role="radio" data-pal="beige" aria-checked="false"><i style="--a:#e9d8bd;--b:#a8784a"></i>Beige</button><button role="radio" data-pal="apricot" aria-checked="false"><i style="--a:#fbd3cb;--b:#e07a5a"></i>Apricot</button><button role="radio" data-pal="orange" aria-checked="false"><i style="--a:#ffbf8c;--b:#f26a1b"></i>Orange kräftig</button><button role="radio" data-pal="salbei" aria-checked="false"><i style="--a:#dfe9da;--b:#6f9a6b"></i>Salbei</button><button role="radio" data-pal="himmel" aria-checked="false"><i style="--a:#d9e7f6;--b:#5b8fc4"></i>Himmelblau</button><button role="radio" data-pal="lavendel" aria-checked="false"><i style="--a:#e6ddf4;--b:#8e72c2"></i>Lavendel</button><button role="radio" data-pal="mint" aria-checked="false"><i style="--a:#d6f0e7;--b:#3c9c82"></i>Mint</button></div></div></div>
   <h1 class="brand">Pacemate</h1>
-  <span class="state" id="state">Lade …</span>
+  <span class="state" id="state" role="status">Lade …</span>
   
-  <button class="btn ghost" id="mailBtn">Bestätigungsmail einfügen</button>
-  <button class="btn" id="addRace">+ Lauf anlegen</button>
+  <button class="ico" id="calBtn" title="Kalender" aria-label="Kalender mit meinen Läufen öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15" r="1.8" fill="currentColor"/></svg></button>
+  <button class="ico" id="notesBtn" title="Meine Notizen" aria-label="Meine Notizen öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 3h10l4 4v14H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <button class="btn" id="addRace" aria-label="Lauf anlegen">+ Lauf<span class="lg"> anlegen</span></button>
 </div>
 <p class="wrap hello" id="hello" hidden></p>
 <div class="wrap" id="hint"></div>
@@ -386,13 +387,11 @@ body>.top .palpop{position:fixed;top:calc(62px + env(safe-area-inset-top));left:
   <div id="mailOut" aria-live="polite"></div>
   <div class="add" style="justify-content:flex-end"><button class="btn" id="mailApply" hidden>Übernehmen</button></div>
 </div></div>
-<button class="fab" id="calBtn" style="right:calc(max(18px,env(safe-area-inset-right)) + 62px)" aria-label="Kalender mit meinen Läufen öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15" r="1.8" fill="currentColor"/></svg></button>
 <div class="dlg" id="calDlg" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="calH">
   <div class="dtop" style="margin:0 0 10px;align-items:center"><button class="btn ghost" id="calPrev" aria-label="Zurück">‹</button><h3 id="calH" style="margin:0 auto;text-align:center"></h3><button class="btn ghost" id="calNext" aria-label="Weiter">›</button><button class="btn ghost" id="calClose" aria-label="Schließen" title="Schließen">✕</button></div>
   <div class="calseg" role="group" aria-label="Ansicht"><button type="button" data-calmode="jahr">Jahr</button><button type="button" data-calmode="monat">Monat</button></div>
   <div class="cal" id="calGrid"></div><div id="calList"></div>
 </div></div>
-<button class="fab" id="notesBtn" aria-label="Meine Notizen öffnen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 3h10l4 4v14H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 <div class="dlg" id="notesDlg" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="notesH">
   <div class="dtop" style="margin:0 0 10px"><h3 id="notesH">Meine Notizen</h3><button class="btn ghost" id="notesClose">Schließen</button></div>
   <textarea id="myNotes" rows="10" aria-label="Meine Notizen" placeholder="Was du fürs nächste Mal nicht vergessen willst, z. B. Handschuhe einpacken, früher zum Start …"></textarea>
@@ -1670,7 +1669,7 @@ pb.addEventListener('click',e=>{e.stopPropagation();pp.hidden=!pp.hidden;pb.setA
 pp.addEventListener('click',e=>{const dd=e.target.closest('#palDD');if(dd){const l=$('palList');l.hidden=!l.hidden;dd.setAttribute('aria-expanded',String(!l.hidden));return}const b=e.target.closest('[data-pal]');if(!b)return;setPal(b.dataset.pal,true);$('palList').hidden=true;$('palDD').setAttribute('aria-expanded','false')});
 on.addEventListener('input',()=>{clearTimeout(nt);nt=setTimeout(()=>{pref.runnerName=on.value.trim();savePref();renderHello();const rn=document.getElementById('resName');if(rn&&!rn.value)rn.value=pref.runnerName},400)});
 document.addEventListener('click',e=>{if(!pp.hidden&&!pp.contains(e.target))cl()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pp.hidden){cl();pb.focus()}});}$('mailBtn').addEventListener('click',mailFromClip);$('mailClose').addEventListener('click',closeMail);$('mailRead').addEventListener('click',readAny);$('mailApply').addEventListener('click',applyMail);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pp.hidden){cl();pb.focus()}});}$('mailClose').addEventListener('click',closeMail);$('mailRead').addEventListener('click',readAny);$('mailApply').addEventListener('click',applyMail);
 $('mailDlg').addEventListener('click',e=>{if(e.target.id==='mailDlg')closeMail()});
 window.claude?.use?.('sample').then(f=>{sampleFn=f||null}).catch(()=>{});
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-uedit]');if(!b)return;const k=b.dataset.uedit,i=$('f-'+k),u=$('u-'+k);if(!i||!u)return;u.hidden=true;i.hidden=false;i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(_){}});
@@ -1721,6 +1720,7 @@ function apply(list){
   if(!sel||!viewList().some(r=>r.id===sel)){sel=viewList()[0]?.id||null;if(view==='bisherig')tab='ergebnis'}
   renderAll(focusInDetail);setTimeout(autoCheer,300);
 }
+{const st=$('state'),f=()=>{st.hidden=!/fehlgeschlagen|Nur in diesem Browser/.test(st.textContent)};new MutationObserver(f).observe(st,{childList:true,characterData:true,subtree:true});f()} // Speicherstatus nur zeigen, wenn etwas nicht stimmt
 renderAll();
 devRO?.observe($('dev'));
 let loaded=false;
@@ -1741,6 +1741,6 @@ const timer=setTimeout(()=>fallback('Nur in diesem Browser gespeichert'),10000);
 })();
 }
 </script>
-<script src="pwa.js?v=5b3c61d6ea"></script>
+<script src="pwa.js?v=1bc049c580"></script>
 </body>
 </html>
